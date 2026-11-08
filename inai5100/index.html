@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="INAI 5100 AI in Business Operations — course home. Eight questions, thirteen interactive labs and builders, and your own progress through them.">
+<title>INAI 5100 · AI in Business Operations</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+
+
+
+:root{
+  --ink:#16202B; --ink-2:#3D4E5C; --ink-3:#6B7F8D;
+  --paper:#F2F5F6; --surface:#FFFFFF; --surface-2:#E9EFF1;
+  --rule:#D3DDE2; --rule-strong:#B4C3CB;
+  --accent:#0F6E6E; --accent-2:#0B5555; --accent-soft:#E0EFEE;
+  --keep:#9C5A00; --keep-soft:#FBEEDC;
+  --auto:#2C6349; --auto-soft:#E2EFE8;
+  --stop:#9B2C2C; --stop-soft:#F8E7E7;
+  --shadow:0 1px 2px rgba(22,32,43,.06),0 8px 24px -12px rgba(22,32,43,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#E6EDF1; --ink-2:#AFC0CB; --ink-3:#7D919F;
+    --paper:#0E151B; --surface:#161F27; --surface-2:#1D2831;
+    --rule:#2A3742; --rule-strong:#3B4B58;
+    --accent:#57BDB4; --accent-2:#7FD3CB; --accent-soft:#13302F;
+    --keep:#D89A4A; --keep-soft:#31251A;
+    --auto:#68B08C; --auto-soft:#16281F;
+    --stop:#DE8585; --stop-soft:#301A1A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#E6EDF1; --ink-2:#AFC0CB; --ink-3:#7D919F;
+  --paper:#0E151B; --surface:#161F27; --surface-2:#1D2831;
+  --rule:#2A3742; --rule-strong:#3B4B58;
+  --accent:#57BDB4; --accent-2:#7FD3CB; --accent-soft:#13302F;
+  --keep:#D89A4A; --keep-soft:#31251A;
+  --auto:#68B08C; --auto-soft:#16281F;
+  --stop:#DE8585; --stop-soft:#301A1A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------- masthead ---------- */
+header.mast{border-bottom:1px solid var(--rule);background:var(--surface)}
+.mast-in{max-width:1200px;margin:0 auto;padding:22px 24px 20px;
+  display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-size:29px;line-height:1.14;margin:0;font-weight:600;letter-spacing:-.017em;text-wrap:balance}
+.sub{margin:7px 0 0;color:var(--ink-2);font-size:15px;max-width:60ch}
+.idbox{display:flex;flex-direction:column;gap:5px;min-width:214px}
+.idbox label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.idrow{display:flex;gap:8px}
+input[type=text],select{
+  font-family:"IBM Plex Sans",sans-serif;font-size:14px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--surface);
+  color:var(--ink);min-width:0;width:100%}
+input[type=text]:focus-visible,select:focus-visible,button:focus-visible,.opt:focus-visible{
+  outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* ---------- progress rail ---------- */
+.rail{background:var(--surface-2);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:40}
+.rail-in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;gap:26px;
+  align-items:center;overflow-x:auto}
+.rail-grp{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.rail-name{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.pips{display:flex;gap:4px}
+.pip{width:22px;height:6px;border-radius:1px;background:var(--rule-strong);transition:background .18s}
+.pip.done{background:var(--auto)}
+.pip.miss{background:var(--stop)}
+.pip.here{background:var(--accent)}
+.rail-score{margin-left:auto;flex:0 0 auto;font-family:"IBM Plex Mono",monospace;
+  font-size:12px;color:var(--ink-2);white-space:nowrap}
+
+/* ---------- intro ---------- */
+.intro{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:22px 24px;margin:26px 0 0;box-shadow:var(--shadow)}
+.intro h2{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.intro p{margin:0 0 10px;color:var(--ink-2);font-size:15px;max-width:74ch}
+.intro p:last-child{margin-bottom:0}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.howto div{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.howto b{display:block;font-size:13.5px;margin-bottom:2px}
+.howto span{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- case ---------- */
+.case{margin-top:34px;scroll-margin-top:64px}
+.case-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+.case-kick{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.case-head h2{margin:5px 0 0;font-size:24px;font-weight:600;letter-spacing:-.015em}
+.case-head .org{margin:4px 0 0;color:var(--ink-3);font-size:14px;
+  font-family:"IBM Plex Mono",monospace}
+.case-body{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:920px){.case-body{grid-template-columns:1fr}}
+
+/* dossier */
+.dossier{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  overflow:hidden;box-shadow:var(--shadow)}
+@media (min-width:921px){.dossier{position:sticky;top:60px}}
+.dossier h3{margin:0;padding:12px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.dossier .ctx{padding:14px 16px;font-size:14.5px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.maptable{width:100%;border-collapse:collapse;font-size:13px}
+.maptable th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:600;
+  padding:9px 10px;border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.maptable td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.maptable tr:last-child td{border-bottom:none}
+.maptable td.n{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;width:26px}
+.maptable td.w{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  white-space:nowrap;font-size:12px}
+.maptable tr.waits{background:var(--keep-soft)}
+.maptable tr.waits td.w{color:var(--keep);font-weight:600}
+.dossier .note{padding:12px 16px;font-size:13px;color:var(--ink-3);border-top:1px solid var(--rule);
+  background:var(--surface-2)}
+
+/* decisions */
+.decks{display:flex;flex-direction:column;gap:16px}
+.dec{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:18px 20px;box-shadow:var(--shadow)}
+.dec.locked{opacity:.55}
+.dec-n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.dec h4{margin:5px 0 4px;font-size:17.5px;font-weight:600;letter-spacing:-.01em;line-height:1.32;text-wrap:balance}
+.dec .hint{margin:0 0 13px;font-size:14px;color:var(--ink-2)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:13px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);cursor:pointer;text-align:left;width:100%;
+  font:inherit;color:inherit;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--rule-strong);background:var(--surface-2)}
+.opt .box{flex:0 0 auto;width:17px;height:17px;border:1.5px solid var(--rule-strong);
+  border-radius:4px;margin-top:2px;display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1;color:var(--surface)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .box{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.opt.right{border-color:var(--auto);background:var(--auto-soft)}
+.opt.right .box{background:var(--auto);border-color:var(--auto)}
+.opt.wrong{border-color:var(--stop);background:var(--stop-soft)}
+.opt.wrong .box{background:var(--stop);border-color:var(--stop)}
+.opt:disabled{cursor:default}
+.opt .txt{font-size:14.5px;line-height:1.45}
+.opt .txt em{font-style:normal;color:var(--ink-3);display:block;font-size:13px;margin-top:2px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.go{font:inherit;font-size:14px;font-weight:600;padding:9px 17px;border-radius:6px;
+  border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+:root[data-theme="dark"] button.go{color:#0E151B}
+button.go:hover{background:var(--accent-2);border-color:var(--accent-2)}
+button.go:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{font:inherit;font-size:13.5px;padding:9px 14px;border-radius:6px;
+  border:1px solid var(--rule-strong);background:transparent;color:var(--ink-2);cursor:pointer}
+button.ghost:hover{border-color:var(--ink-3);color:var(--ink)}
+
+/* verdict */
+.verdict{margin-top:14px;border-left:3px solid var(--accent);background:var(--surface-2);
+  padding:13px 16px;border-radius:0 6px 6px 0}
+.verdict .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:600;margin-bottom:5px}
+.verdict.ok{border-left-color:var(--auto)} .verdict.ok .tag{color:var(--auto)}
+.verdict.no{border-left-color:var(--stop)} .verdict.no .tag{color:var(--stop)}
+.verdict p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.verdict p:last-child{margin-bottom:0}
+.verdict strong{color:var(--ink);font-weight:600}
+
+/* ---------- summary ---------- */
+.summary{margin-top:44px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:8px;padding:26px;box-shadow:var(--shadow)}
+.summary h2{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.015em}
+.summary .lede{margin:0 0 20px;color:var(--ink-2);font-size:15px;max-width:70ch}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.tally div{background:var(--surface);padding:13px 15px}
+.tally .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.tally .v{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-.02em}
+.reflect{margin-bottom:20px}
+.reflect label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.reflect .q{font-size:14px;color:var(--ink-2);margin-bottom:8px;max-width:74ch}
+textarea{width:100%;font-family:"IBM Plex Sans",sans-serif;font-size:14.5px;line-height:1.5;
+  padding:11px 12px;border:1px solid var(--rule-strong);border-radius:6px;
+  background:var(--surface);color:var(--ink);resize:vertical;min-height:92px}
+textarea:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.privacy{font-size:13.5px;color:var(--ink-3);margin:0 0 16px;max-width:74ch;
+  border-left:3px solid var(--keep);padding-left:12px}
+#submitMsg{margin-top:12px;font-size:14.5px}
+#submitMsg.good{color:var(--auto);font-weight:600}
+#submitMsg.bad{color:var(--stop)}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+
+.hero{max-width:1200px;margin:0 auto;padding:40px 24px 24px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:18ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:66ch}
+.nav{display:flex;gap:9px;flex-wrap:wrap}
+a.gobtn{display:inline-block;font-size:14px;font-weight:600;padding:10px 18px;border-radius:6px;
+  background:var(--accent);color:#fff;text-decoration:none;border:1px solid var(--accent);white-space:nowrap}
+:root[data-theme="dark"] a.gobtn{color:#0E151B}
+a.gobtn.alt{background:transparent;color:var(--accent);border-color:var(--rule-strong)}
+a.gobtn.alt:hover{background:var(--accent-soft);border-color:var(--accent)}
+section.blk{margin-top:40px;scroll-margin-top:20px}
+section.blk > h2{margin:0 0 5px;font-size:25px;font-weight:600;letter-spacing:-.018em;
+  border-top:2px solid var(--ink);padding-top:14px}
+section.blk > .say{margin:0 0 18px;font-size:16px;color:var(--ink-2);max-width:72ch}
+.pull{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:20px 0 0;
+  font-size:17.5px;line-height:1.45;max-width:68ch}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* incident */
+.inc{background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow);
+  overflow:hidden;margin-bottom:18px}
+.inc-head{padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.inc-n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;color:var(--accent)}
+.inc-head h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.012em}
+.inc .pad{padding:18px}
+.sym{border-left:3px solid var(--keep);background:var(--keep-soft);padding:12px 15px;border-radius:0 6px 6px 0;
+  margin-bottom:16px}
+.sym .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:600;color:var(--keep);margin-bottom:4px}
+.sym p{margin:0;font-size:15px;color:var(--ink)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media (max-width:820px){.panels{grid-template-columns:1fr}}
+.panel{border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+.panel h4{margin:0;padding:9px 13px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.11em;
+  text-transform:uppercase;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--rule);
+  background:var(--surface-2)}
+.kv{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.75;padding:11px 13px;margin:0;
+  white-space:pre-wrap;color:var(--ink)}
+.kv .k{color:var(--ink-3)}
+.kv .miss{color:var(--stop);font-weight:600}
+.kv .ok{color:var(--auto)}
+.errline{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--stop-soft);
+  color:var(--stop);padding:9px 13px;border-radius:5px;margin:0 0 16px;border:1px solid var(--stop)}
+.errline.none{background:var(--auto-soft);color:var(--auto);border-color:var(--auto)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);cursor:pointer;text-align:left;width:100%;font:inherit;
+  color:inherit;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--rule-strong);background:var(--surface-2)}
+.opt .box{flex:0 0 auto;width:17px;height:17px;border:1.5px solid var(--rule-strong);border-radius:4px;
+  margin-top:2px;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  line-height:1;color:var(--surface)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .box{background:var(--accent);border-color:var(--accent)}
+.opt.right{border-color:var(--auto);background:var(--auto-soft)}
+.opt.right .box{background:var(--auto);border-color:var(--auto)}
+.opt.wrong{border-color:var(--stop);background:var(--stop-soft)}
+.opt.wrong .box{background:var(--stop);border-color:var(--stop)}
+.opt:disabled{cursor:default}
+.opt .txt{font-size:14.5px;line-height:1.45}
+.opt .txt em{font-style:normal;color:var(--ink-3);display:block;font-size:13px;margin-top:2px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.go{font:inherit;font-size:14px;font-weight:600;padding:9px 17px;border-radius:6px;
+  border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+:root[data-theme="dark"] button.go{color:#0E151B}
+button.go:hover{background:var(--accent-2);border-color:var(--accent-2)}
+button.go:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{font:inherit;font-size:13.5px;padding:9px 14px;border-radius:6px;border:1px solid var(--rule-strong);
+  background:transparent;color:var(--ink-2);cursor:pointer}
+.verdict{margin-top:14px;border-left:3px solid var(--accent);background:var(--surface-2);padding:13px 16px;
+  border-radius:0 6px 6px 0}
+.verdict .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;margin-bottom:5px}
+.verdict.ok{border-left-color:var(--auto)} .verdict.ok .tag{color:var(--auto)}
+.verdict.no{border-left-color:var(--stop)} .verdict.no .tag{color:var(--stop)}
+.verdict p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)} .verdict p:last-child{margin:0}
+.verdict strong{color:var(--ink)}
+.fixrow{margin-top:13px;padding-top:12px;border-top:1px solid var(--rule)}
+.fixrow .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:600;color:var(--accent);margin-bottom:4px}
+.fixrow p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.tally div{background:var(--surface);padding:13px 15px}
+.tally .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.tally .v{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:17px 19px;box-shadow:var(--shadow)}
+.card .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:600}
+.card h4{margin:5px 0 6px;font-size:17px;font-weight:600}
+.card p{margin:0;font-size:14px;color:var(--ink-2)}
+.privacy{font-size:13.5px;color:var(--ink-3);margin:0 0 15px;max-width:74ch;border-left:3px solid var(--keep);padding-left:12px}
+#dlMsg{margin-top:11px;font-size:14.5px}
+#dlMsg.good{color:var(--auto);font-weight:600} #dlMsg.bad{color:var(--stop)}
+.idbox2{display:grid;grid-template-columns:1fr 160px;gap:10px;margin-bottom:16px}
+@media (max-width:560px){.idbox2{grid-template-columns:1fr}}
+.reflect label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.reflect .q{font-size:14px;color:var(--ink-2);margin-bottom:8px;max-width:74ch}
+textarea{width:100%;font-family:"IBM Plex Sans",sans-serif;font-size:14.5px;line-height:1.5;padding:11px 12px;
+  border:1px solid var(--rule-strong);border-radius:6px;background:var(--surface);color:var(--ink);
+  resize:vertical;min-height:88px}
+input[type=text],select{font-family:"IBM Plex Sans",sans-serif;font-size:14px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--surface);color:var(--ink);width:100%}
+
+
+/* ---------- handoff audit additions ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.told{background:var(--keep-soft);border:1px solid var(--rule);border-left:4px solid var(--keep);
+  border-radius:0 7px 7px 0;padding:15px 18px;margin-bottom:18px}
+.told .who{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--keep);font-weight:600;margin-bottom:5px}
+.told p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.told p em{font-style:italic}
+
+.specs{width:100%;border-collapse:collapse;font-size:13px}
+.specs th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:600;
+  padding:9px 12px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  white-space:nowrap;width:36%;vertical-align:top}
+.specs td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.specs tr:last-child th,.specs tr:last-child td{border-bottom:none}
+.specs td .mono{color:var(--ink);font-size:12.5px}
+.chain{display:flex;flex-direction:column;gap:5px}
+.chain span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink);
+  padding-left:14px;position:relative}
+.chain span::before{content:"\2193";position:absolute;left:0;top:-1px;color:var(--ink-3)}
+.chain span:first-child::before{content:"\25B6";font-size:9px;top:2px}
+.empty{color:var(--ink-3);font-style:italic}
+
+/* requisition list */
+.req{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.req .opt .txt{font-size:14.5px}
+.opt.must{border-color:var(--stop);background:var(--stop-soft)}
+.opt.must .box{background:var(--stop);border-color:var(--stop)}
+.opt.gotmust{border-color:var(--auto);background:var(--auto-soft)}
+.opt.gotmust .box{background:var(--auto);border-color:var(--auto)}
+.opt.noise{border-color:var(--rule);background:var(--surface-2);opacity:.78}
+.opt.noise .box{background:var(--ink-3);border-color:var(--ink-3)}
+.opt .tagline{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.11em;text-transform:uppercase;font-weight:600;margin-top:6px}
+.opt.gotmust .tagline{color:var(--auto)}
+.opt.must .tagline{color:var(--stop)}
+.opt.noise .tagline{color:var(--ink-3)}
+.opt.useful .tagline{color:var(--keep)}
+.opt.useful{border-color:var(--keep);background:var(--keep-soft)}
+.opt.useful .box{background:var(--keep);border-color:var(--keep)}
+.opt .because{display:block;font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+
+.counter{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3);
+  margin-bottom:12px}
+.counter b{color:var(--ink);font-weight:600}
+
+.fixrow{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px}
+.fixrow .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:4px}
+.fixrow p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+/* record builder */
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:6px}
+.rec .fld label{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
+.rec .fld .q{font-size:13px;color:var(--ink-3);margin-bottom:7px;line-height:1.45}
+.rec .fld textarea{min-height:76px}
+.carry{margin-top:26px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:15px 18px;border-radius:0 7px 7px 0}
+.carry .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.carry p{margin:0;font-size:15.5px;color:var(--ink);max-width:76ch}
+
+
+
+/* ---------- data lab additions ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.panes{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:980px){.panes{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+.pane > h3{margin:0;padding:11px 15px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);background:var(--surface-2);
+  display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pane > h3 .cnt{color:var(--accent)}
+.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+.dt th{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;font-weight:600;padding:8px 10px;
+  border-bottom:1px solid var(--rule);background:var(--surface-2);white-space:nowrap}
+.dt td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.dt tr:last-child td{border-bottom:none}
+.dt td.k{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);text-align:center;width:30px;
+  font-variant-numeric:tabular-nums}
+.dt td.m{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink);overflow-wrap:anywhere}
+.dt tr.chg td{background:var(--keep-soft)}
+.dt tr.chg td.k{color:var(--keep);font-weight:600}
+.dt tr.new td{background:var(--auto-soft)}
+.dt tr.new td.k{color:var(--auto);font-weight:600}
+.dt .ws{background:var(--stop-soft);border-radius:2px;padding:0 1px}
+.dt .note{color:var(--ink-3);font-style:italic;font-size:11.5px}
+
+/* step cards */
+.step{margin-top:30px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:22px 24px;box-shadow:var(--shadow);scroll-margin-top:66px}
+.step.locked{opacity:.45;pointer-events:none;filter:saturate(.4)}
+.step-n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.step h3{margin:5px 0 9px;font-size:21px;font-weight:600;letter-spacing:-.014em;line-height:1.28}
+.step .teach{margin:0 0 15px;font-size:15px;color:var(--ink-2);max-width:78ch}
+.step .teach em{color:var(--ink)}
+.lockmsg{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin:10px 0 0}
+
+/* run results */
+.res{margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.strip div{background:var(--surface);padding:10px 12px}
+.strip .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.strip .v{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px;letter-spacing:-.02em}
+.strip .v.bad{color:var(--stop)} .strip .v.good{color:var(--auto)} .strip .v.warn{color:var(--keep)}
+
+.runtbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;table-layout:fixed}
+.runtbl th{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;font-weight:600;padding:8px 10px;
+  border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.runtbl td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.runtbl tr:last-child td{border-bottom:none}
+.runtbl td.k{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);text-align:center;font-variant-numeric:tabular-nums}
+.runtbl td.f{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink);overflow-wrap:anywhere}
+.runtbl col.c0{width:34px} .runtbl col.c1{width:150px} .runtbl col.c2{width:150px}
+.runtbl col.c4{width:46px} .runtbl col.c5{width:84px}
+@media (max-width:860px){
+  .runtbl col.c1{width:110px} .runtbl col.c2{width:104px} .runtbl{font-size:12px}
+}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.07em;
+  text-transform:uppercase;font-weight:600;padding:3px 7px;border-radius:3px;white-space:nowrap}
+.pill.right{background:var(--auto-soft);color:var(--auto)}
+.pill.partial{background:var(--keep-soft);color:var(--keep)}
+.pill.wrong{background:var(--stop-soft);color:var(--stop)}
+
+.verd{border-left:3px solid var(--accent);background:var(--surface-2);padding:13px 16px;border-radius:0 6px 6px 0}
+.verd p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.verd p:last-child{margin-bottom:0}
+.verd strong{color:var(--ink);font-weight:600}
+.verd .onward{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px;font-size:14px;color:var(--ink)}
+
+/* free play */
+.cfggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+.cfggrid label{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;color:var(--ink-2)}
+.carry{margin-top:26px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:15px 18px;border-radius:0 7px 7px 0}
+.carry .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.carry p{margin:0;font-size:15.5px;color:var(--ink);max-width:76ch}
+
+
+
+/* ---------- cost baseline ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.step{margin-top:30px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:22px 24px;box-shadow:var(--shadow);scroll-margin-top:66px}
+.step.locked{opacity:.45;pointer-events:none;filter:saturate(.4)}
+.step-n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.step h3{margin:5px 0 9px;font-size:21px;font-weight:600;letter-spacing:-.014em;line-height:1.28}
+.step .teach{margin:0 0 16px;font-size:15px;color:var(--ink-2);max-width:78ch}
+.step .teach em{color:var(--ink);font-style:normal;font-weight:600}
+.lockmsg{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin:10px 0 0}
+
+/* inputs */
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:13px;margin-bottom:16px}
+.inw label{display:block;font-size:13px;font-weight:600;margin-bottom:3px;color:var(--ink)}
+.inw .u{font-size:11.5px;color:var(--ink-3);margin-bottom:5px;line-height:1.35}
+.inw input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:15px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--surface);color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.inw input:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* big number */
+.bignum{display:flex;gap:28px;align-items:baseline;flex-wrap:wrap;
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:7px;padding:16px 20px;margin-bottom:14px}
+.bignum .lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.bignum .n{font-size:34px;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums;
+  line-height:1.1;margin-top:2px}
+.bignum .n.good{color:var(--auto)} .bignum .n.bad{color:var(--stop)} .bignum .n.warn{color:var(--keep)}
+.bignum .sub{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.bignum > div{min-width:150px}
+
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px}
+.ledger th{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;font-weight:600;padding:8px 10px;
+  border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.ledger th.r,.ledger td.r{text-align:right;font-variant-numeric:tabular-nums}
+.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.ledger tr:last-child td{border-bottom:none}
+.ledger td.r{font-family:"IBM Plex Mono",monospace;color:var(--ink)}
+.ledger tr.kkeep td{background:var(--keep-soft)}
+.ledger tr.kadd td{background:var(--stop-soft)}
+.ledger tr.tot td{background:var(--surface-2);font-weight:600;border-top:2px solid var(--rule-strong)}
+.ledger tr.tot td{color:var(--ink)}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;
+  text-transform:uppercase;font-weight:600;padding:2px 6px;border-radius:3px;margin-right:8px}
+.tag.kkeep{background:var(--keep);color:#fff} .tag.kadd{background:var(--stop);color:#fff}
+:root[data-theme="dark"] .tag.kkeep,:root[data-theme="dark"] .tag.kadd{color:#0E151B}
+
+/* bar */
+.bars{margin-bottom:16px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:7px;font-size:13px}
+.bar .bl{width:168px;flex:0 0 auto;color:var(--ink-2);text-align:right}
+.bar .track{flex:1;height:22px;background:var(--surface-2);border-radius:3px;overflow:hidden;
+  border:1px solid var(--rule)}
+.bar .fill{height:100%;background:var(--accent)}
+.bar .fill.naive{background:var(--keep)} .bar .fill.today{background:var(--ink-3)}
+.bar .bv{width:92px;flex:0 0 auto;font-family:"IBM Plex Mono",monospace;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+
+.verd{border-left:3px solid var(--accent);background:var(--surface-2);padding:14px 17px;
+  border-radius:0 6px 6px 0;margin-top:16px}
+.verd .vt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:6px}
+.verd p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.verd p:last-child{margin-bottom:0}
+.verd strong{color:var(--ink);font-weight:600}
+.verd .onward{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px;font-size:14px;color:var(--ink)}
+
+.cred{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;font-weight:600;padding:3px 8px;border-radius:3px;margin-top:7px}
+.cred.high{background:var(--auto-soft);color:var(--auto)}
+.cred.medium{background:var(--keep-soft);color:var(--keep)}
+.cred.honest{background:var(--accent-soft);color:var(--accent)}
+.opt .because{display:block;font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+.opt .prove{display:block;font-size:13px;color:var(--ink);margin-top:6px;line-height:1.45}
+.opt .prove b{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px}
+
+.carry2{margin-top:26px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:15px 18px;border-radius:0 7px 7px 0}
+.carry2 .tg{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.carry2 p{margin:0;font-size:15.5px;color:var(--ink);max-width:76ch}
+
+
+/* ---------- course hub ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:44px 24px 10px}
+.hero .line{margin:16px 0 0;font-size:19px;line-height:1.5;color:var(--ink-2);max-width:62ch}
+.hero h1{font-size:46px;letter-spacing:-.028em;margin:6px 0 0}
+.hero .sub2{margin:8px 0 0;font-size:17px;color:var(--ink-3)}
+
+/* resume + progress strip */
+.resume{max-width:1200px;margin:26px auto 0;padding:0 24px}
+.resume-in{background:var(--surface);border:1px solid var(--rule);border-radius:10px;
+  box-shadow:var(--shadow);padding:18px 22px;display:grid;
+  grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+@media (max-width:760px){.resume-in{grid-template-columns:1fr}}
+.resume .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.resume h2{margin:4px 0 2px;font-size:20px;font-weight:600;letter-spacing:-.012em}
+.resume p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.meters{display:flex;gap:26px;flex-wrap:wrap}
+@media (max-width:760px){.meters{gap:18px}.meter{min-width:0;flex:1 1 130px}}
+.meter{min-width:116px}
+.browsernote{flex:1 1 100%;margin:4px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink-3);max-width:34ch}
+.meter .v{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  margin-top:1px;display:block}
+.pbar{height:5px;border-radius:3px;background:var(--rule);overflow:hidden;margin-top:7px}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
+.pbar.g i{background:var(--auto)}
+
+/* filters */
+.filters{max-width:1200px;margin:22px auto 0;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap;
+  align-items:center}
+.filters .flab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-right:4px}
+.chip{font:inherit;font-size:13.5px;padding:6px 13px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink-2)}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0E151B}
+.chip .n{opacity:.65;font-variant-numeric:tabular-nums;margin-left:5px}
+
+/* the arc */
+.arc{max-width:1200px;margin:10px auto 0;padding:0 24px 60px}
+.stage{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0;position:relative}
+.spine{position:relative}
+.spine::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:2px;background:var(--rule)}
+.stage:last-of-type .spine::before{bottom:auto;height:46px}
+.node{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;margin-top:26px;
+  background:var(--surface);border:2px solid var(--rule-strong);display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600;color:var(--ink-3)}
+.stage.done .node{background:var(--auto);border-color:var(--auto);color:#fff}
+.stage.active .node{border-color:var(--accent);color:var(--accent)}
+.stage.planned .node{border-style:dashed;background:var(--paper)}
+.sbody{padding:26px 0 10px 22px;min-width:0}
+.stage:last-of-type .sbody{padding-bottom:0}
+.sq{margin:0;font-size:27px;font-weight:600;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.smeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.wk{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);font-weight:600}
+.sdone{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3)}
+.sblurb{margin:10px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink-2);max-width:76ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(286px,1fr));gap:14px;margin:16px 0 0}
+@media (max-width:620px){
+  .stage{grid-template-columns:40px minmax(0,1fr)}
+  .spine::before{left:19px}
+  .node{width:38px;height:38px;font-size:14px;margin-top:22px}
+  .sbody{padding-left:14px}
+  .sq{font-size:22px}
+  .cards{grid-template-columns:1fr}
+}
+
+/* a page card */
+.pc{background:var(--surface);border:1px solid var(--rule);border-radius:9px;box-shadow:var(--shadow);
+  padding:16px 17px 13px;display:flex;flex-direction:column;gap:9px;transition:border-color .15s}
+.pc:hover{border-color:var(--rule-strong)}
+.pc.is-done{border-color:var(--auto)}
+.pc.is-going{border-color:var(--keep)}
+.pc-top{display:flex;gap:9px;align-items:flex-start;justify-content:space-between}
+.pc h3{margin:0;font-size:17.5px;font-weight:600;letter-spacing:-.012em;line-height:1.3}
+.badge{flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:600;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.badge.tutorial{background:var(--accent-soft);color:var(--accent)}
+.badge.assignment{background:var(--keep-soft);color:var(--keep)}
+.badge.tool{background:var(--surface-2);color:var(--ink-2)}
+.badge.reference{background:var(--surface-2);color:var(--ink-3)}
+.pc .what{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.pc .out{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3);
+  border-left:2px solid var(--rule-strong);padding-left:9px}
+.pc .facts{display:flex;gap:12px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;
+  font-size:11px;color:var(--ink-3)}
+.pc-foot{margin-top:auto;padding-top:11px;border-top:1px solid var(--rule);
+  display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.state{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.state .dot{width:8px;height:8px;border-radius:50%;background:var(--rule-strong);flex:0 0 auto}
+.state.going{color:var(--keep)} .state.going .dot{background:var(--keep)}
+.state.done{color:var(--auto)}  .state.done .dot{background:var(--auto)}
+.state .sub{display:block;font-weight:400;color:var(--ink-3);font-size:11.5px;margin-top:1px}
+.pc-act{display:flex;gap:8px;align-items:center}
+.open{font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;padding:7px 14px;
+  border-radius:6px;background:var(--accent);color:#fff;border:1px solid var(--accent);white-space:nowrap}
+:root[data-theme="dark"] .open{color:#0E151B}
+.open:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.tick{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);cursor:pointer;
+  user-select:none;white-space:nowrap}
+.tick input{width:15px;height:15px;accent-color:var(--auto);cursor:pointer;margin:0}
+.pc.soon{opacity:.72;border-style:dashed}
+.pc.soon .pc-foot{border-top-style:dashed}
+.soonlab{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3)}
+
+.gobtn2{font:inherit;font-size:14.5px;font-weight:600;text-decoration:none;padding:10px 18px;
+  border-radius:7px;background:var(--accent);color:#fff;border:1px solid var(--accent);
+  display:inline-block;white-space:nowrap}
+:root[data-theme="dark"] .gobtn2{color:#0E151B}
+.gobtn2:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.ghost2{font:inherit;font-size:13px;padding:8px 13px;border-radius:6px;cursor:pointer;
+  background:transparent;border:1px solid var(--rule-strong);color:var(--ink-2)}
+.ghost2:hover{border-color:var(--ink-3);color:var(--ink)}
+
+/* about */
+.about{max-width:1200px;margin:0 auto;padding:0 24px 70px}
+.about details{background:var(--surface);border:1px solid var(--rule);border-radius:10px;
+  box-shadow:var(--shadow);overflow:hidden}
+.about summary{cursor:pointer;padding:17px 22px;font-size:16.5px;font-weight:600;list-style:none;
+  display:flex;align-items:center;gap:10px}
+.about summary::-webkit-details-marker{display:none}
+.about summary::before{content:"\25B8";color:var(--accent);font-size:13px;transition:transform .15s}
+.about details[open] summary::before{transform:rotate(90deg)}
+.about summary:hover{background:var(--surface-2)}
+.about .inner{padding:4px 22px 24px;border-top:1px solid var(--rule)}
+.about h4{margin:18px 0 5px;font-size:15px;font-weight:600;color:var(--accent)}
+.about p{margin:0 0 10px;font-size:14.5px;line-height:1.6;color:var(--ink-2);max-width:82ch}
+.about ul{margin:0 0 10px;padding-left:20px}
+.about li{font-size:14.5px;line-height:1.6;color:var(--ink-2);max-width:80ch;margin-bottom:5px}
+.about li b{color:var(--ink);font-weight:600}
+.note{font-size:13.5px;color:var(--ink-3);max-width:80ch;border-left:3px solid var(--keep);
+  padding-left:12px;margin:14px 0 0}
+.empty-msg{padding:34px 4px;color:var(--ink-3);font-size:15px}
+@media print{ .filters,.strip,.tick,.open{display:none} }
+
+</style>
+</head>
+<body>
+<!--
+  ===========================================================================
+  INAI 5100 course home.  Single file, no build step, no dependencies.
+  To add a new interactive page, edit the COURSE object in the first <script>
+  block below - the instructions are in the comment at the top of it. Nothing
+  else on this page needs to change.
+  ===========================================================================
+-->
+<header class="mast">
+  <div class="mast-in">
+    <div>
+      <p class="eyebrow" id="mastKicker"></p>
+      <h1 style="font-size:25px" id="mastTitle"></h1>
+    </div>
+    <div class="nav">
+      <button class="ghost2" id="themeBtn" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <p class="eyebrow" id="heroTerm"></p>
+  <h1 id="heroName"></h1>
+  <p class="sub2" id="heroWho"></p>
+  <p class="line" id="heroLine"></p>
+</div>
+
+<div class="resume">
+  <div class="resume-in">
+    <div>
+      <div class="lbl" id="resumeLbl">Start here</div>
+      <h2 id="resumeTitle"></h2>
+      <p id="resumeWhy"></p>
+      <p style="margin-top:12px"><a class="gobtn2" id="resumeLink" href="#">Open</a></p>
+    </div>
+    <div class="meters">
+      <div class="meter">
+        <span class="lbl">Tutorials &amp; tools</span>
+        <span class="v" id="mTut">0</span>
+        <div class="pbar"><i id="bTut" style="width:0%"></i></div>
+      </div>
+      <div class="meter">
+        <span class="lbl">Graded pages</span>
+        <span class="v" id="mGraded">0</span>
+        <div class="pbar g"><i id="bGraded" style="width:0%"></i></div>
+      </div>
+      <p class="browsernote">Progress is read from this browser only &mdash; it is not an account, and a lab computer will not know what you did at home.</p>
+    </div>
+  </div>
+</div>
+
+<div class="filters">
+  <span class="flab">Show</span>
+  <button class="chip" type="button" data-f="all"        aria-pressed="true">Everything</button>
+  <button class="chip" type="button" data-f="tutorial"   aria-pressed="false">Tutorials</button>
+  <button class="chip" type="button" data-f="assignment" aria-pressed="false">Graded</button>
+  <button class="chip" type="button" data-f="tool"       aria-pressed="false">Tools</button>
+  <button class="chip" type="button" data-f="todo"       aria-pressed="false">Not finished</button>
+</div>
+
+<div class="arc" id="arc"></div>
+
+<div class="about">
+  <details id="aboutBox">
+    <summary>About this course, and how these pages were built</summary>
+    <div class="inner">
+      <p>INAI 5100 is a graduate operations course, not a programming course. The students are
+         working professionals &mdash; coordinators, analysts, managers &mdash; and most of them will
+         never write code. What they will do is decide whether a process should be automated, argue
+         for it to somebody who controls a budget, and answer for it when it is wrong.</p>
+
+      <h4>One question a week, stated in one sentence</h4>
+      <p>Every module is built around a question a business person would actually ask, and that
+         question is the first thing said in the room. The numbered spine above is that sequence.
+         Tools appear only after the question is on the table, never before.</p>
+
+      <h4>The pages are simulators, not quizzes</h4>
+      <p>Each page carries a small deterministic model of a business situation &mdash; a cost model,
+         a data-matching model, a risk-tiering model. Students make a decision and watch the
+         consequence arrive, including the consequences that are invisible from inside the business.
+         There is no answer key to reverse-engineer, because the page is not scoring them; it is
+         showing them what their own choices produce.</p>
+
+      <h4>Graded pages produce the artifact, not a grade</h4>
+      <p>The assignment pages assemble the thing the student is actually submitting &mdash; a case
+         analysis, a business case, a project proposal &mdash; and hand it over as a file they
+         download. The work leaves with the student rather than disappearing into a gradebook.</p>
+
+      <h4>Nothing is collected</h4>
+      <p>No accounts, no server, no analytics, no tracking. Every page keeps its work in the
+         student's own browser and nothing is transmitted anywhere. This homepage reads those same
+         local entries to show progress, which is why it can be honest about what you have done
+         without ever knowing who you are.</p>
+
+      <h4>Built to be maintained</h4>
+      <p>The whole map above is generated from a single data structure in this file. Adding a new
+         lab is one object: the navigation, the filters, the counts, the progress meters and the
+         resume button all follow from it.</p>
+
+      <p class="note">Accessibility and reuse: every page is a single self-contained HTML file with
+         no build step and no dependencies, works at phone width, honours light and dark mode and
+         reduced-motion preferences, and degrades to readable text if scripting is unavailable.
+         Any instructor can fork the folder and teach from it.</p>
+    </div>
+  </details>
+</div>
+
+<div class="wrap" style="padding-bottom:40px">
+  <footer>
+    <span id="footLeft"></span>
+    <span class="mono">Course home</span>
+  </footer>
+</div>
+
+<script>
+/* ============================================================================
+   INAI 5100 — course map
+   ----------------------------------------------------------------------------
+   TO ADD A NEW INTERACTIVE PAGE, edit this one object. Nothing else.
+
+     1. Put the .html file in this same folder.
+     2. Find the stage it belongs to below (or change a stage's status from
+        "planned" to "live" and give it pages).
+     3. Add an entry to that stage's `pages` array:
+
+          { id:    "short-id",             // unique, lowercase
+            title: "The Page Title",       // as it appears on the page itself
+            file:  "the-page.html",        // same folder
+            kind:  "tutorial" | "assignment" | "tool" | "reference",
+            points: 40,                    // omit unless it is graded
+            week:  "Week 13",
+            mins:  30,                     // rough working time
+            what:  "One sentence: what the student does.",
+            out:   "What they leave with.",
+            key:   "inai5100-thepage",     // the page's own localStorage key,
+            unit:  "decisions"             // or omit both if it saves nothing
+          }
+
+     4. Save. The homepage picks it up: navigation, filters, counts, progress
+        and the resume button all derive from this array.
+   ========================================================================== */
+
+var COURSE = {
+  code: "INAI 5100",
+  name: "AI in Business Operations",
+  term: "Fall 2026",
+  instructor: "Dr. Lucy Zhang",
+  school: "Auburn University at Montgomery",
+  line: "Automation is not a technology problem. Every week of this course is one question a business person would actually ask, and the tools arrive only once the question is on the table.",
+  stages: [
+  {
+    n: 1, q: "What actually happens here?", weeks: "Weeks 4–5", status: "live",
+    blurb: "Before anything is automated it has to be described — as it is, not as the org chart says. Most of what looks like an automation problem turns out to be a process nobody has written down.",
+    pages: [
+      { id:"reading", title:"Reading a Process", file:"reading-a-process.html",
+        kind:"reference", week:"Weeks 4–5", mins:20,
+        what:"Walk an as-is process map and the delete–simplify–automate order.",
+        out:"A way of describing work that does not assume the answer is software." },
+      { id:"casebook", title:"The Automation Casebook", file:"casebook.html",
+        kind:"tutorial", week:"Weeks 4–5", mins:45,
+        what:"Four business processes, sixteen decisions: delete it, simplify it, automate it, or leave it alone.",
+        out:"Judgment about which steps are worth automating at all.",
+        key:"inai5100-casebook", unit:"decisions made" }
+    ]
+  },
+  {
+    n: 2, q: "What should the machine actually do?", weeks: "Weeks 4–6", status: "live",
+    blurb: "Turning a described process into a build: what starts it, what it costs to run, what you tell the AI step, and what the branches are.",
+    pages: [
+      { id:"bench", title:"The Build Bench", file:"build-bench.html",
+        kind:"tool", week:"Weeks 4–5", mins:40,
+        what:"Four working tools: trigger selector, operations budget, prompt builder, test planner.",
+        out:"A build plan you can take straight into Make.",
+        key:"inai5100-buildbench", unit:"tools used" },
+      { id:"router", title:"The Router Lab", file:"router-lab.html",
+        kind:"tutorial", week:"Week 6", mins:35,
+        what:"Build routing branches, run a queue of support tickets through them, and find the records that silently disappear.",
+        out:"Why a router needs a fallback, learned the hard way.",
+        key:"inai5100-routerlab", unit:"runs" }
+    ]
+  },
+  {
+    n: 3, q: "What happens when it goes wrong?", weeks: "Week 7", status: "live",
+    blurb: "Every automation fails eventually. The ones that matter are the failures that report success — the scenario runs green and the work does not happen.",
+    pages: [
+      { id:"breakit", title:"Break It", file:"break-it.html",
+        kind:"tutorial", week:"Week 7", mins:35,
+        what:"Five failed scenarios. Read the input panel, find the cause, then see the fix.",
+        out:"A diagnostic habit, and the difference between an error and a silent failure.",
+        key:"inai5100-breakit", unit:"cases solved" }
+    ]
+  },
+  {
+    n: 4, q: "Who owns it now?", weeks: "Week 8", status: "live",
+    blurb: "A working automation is a thing somebody has to keep. Adoption, handover and the people side — the part that decides whether it is still running in a year.",
+    pages: [
+      { id:"handoff", title:"The Handoff Audit", file:"handoff-audit.html",
+        kind:"tutorial", week:"Week 8", mins:40,
+        what:"Three working automations handed to you with no documentation. Decide what you need to know before you accept ownership.",
+        out:"The list of things that should have been written down.",
+        key:"inai5100-handoff", unit:"items requested" },
+      { id:"lcplanner", title:"Learning Circle Planner", file:"lc-planner.html",
+        kind:"assignment", points:"Mini-Project 3", week:"Week 8", mins:50,
+        what:"Plan an AI Learning Circle: who is in it, how often it meets, how findings travel, and the obstacles a real plan has to name.",
+        out:"The plan you submit for Mini-Project 3.",
+        key:"inai5100-lcplanner", unit:"sections drafted" }
+    ]
+  },
+  {
+    n: 5, q: "Can you trust what it reads and writes?", weeks: "Week 9", status: "live",
+    blurb: "Systems of record are the constraint on automation. A search returns zero rows, one row, or many, and most scenarios are written as though only the middle case exists.",
+    pages: [
+      { id:"datalab", title:"The Data Lab", file:"data-lab.html",
+        kind:"tutorial", week:"Week 9", mins:40,
+        what:"Build an update-or-create scenario one decision at a time and watch what a search really returns.",
+        out:"A scenario that handles no-match and multi-match instead of overwriting people.",
+        key:"inai5100-datalab", unit:"steps worked" },
+      { id:"datacases", title:"The Data Cases", file:"data-cases.html",
+        kind:"assignment", points:20, week:"Week 9", mins:50,
+        what:"Two data-store cases: one that has already gone wrong, and one you have to design before it is built.",
+        out:"Mini-Project 4, Part A.",
+        key:"inai5100-datacases", unit:"answers given" }
+    ]
+  },
+  {
+    n: 6, q: "Is it worth it?", weeks: "Weeks 10–11", status: "live",
+    blurb: "Hours saved are not money saved. The business case is the document that says which one you are claiming, and what would have to be true for it to happen.",
+    pages: [
+      { id:"baseline", title:"The Cost Baseline", file:"cost-baseline.html",
+        kind:"tutorial", week:"Week 10", mins:40,
+        what:"Model what a process costs today, what it costs automated, and watch the claimed saving shrink toward the real one.",
+        out:"A measured baseline, and the input your answer is most sensitive to.",
+        key:"inai5100-costbaseline", unit:"steps worked" },
+      { id:"buscase", title:"The Business Case", file:"business-case.html",
+        kind:"assignment", points:40, week:"Week 11", mins:70,
+        what:"Seven sections written for one named person at one real organization.",
+        out:"A decision document — and the first draft of your project proposal.",
+        key:"inai5100-businesscase", unit:"sections written" }
+    ]
+  },
+  {
+    n: 7, q: "Who answers for it?", weeks: "Week 12", status: "live",
+    blurb: "Automating a decision does not remove the accountability for it — it relocates it, usually onto whoever built the thing. This is where that gets decided on purpose instead of by default.",
+    pages: [
+      { id:"turniton", title:"Before You Turn It On", file:"turn-it-on.html",
+        kind:"tutorial", week:"Week 12", mins:30,
+        what:"Six questions that produce a risk tier, the controls that tier calls for, and what you are missing.",
+        out:"A draft of the risk section of your proposal.",
+        key:"inai5100-turniton", unit:"questions answered" },
+      { id:"proposal", title:"The Proposal", file:"proposal.html",
+        kind:"assignment", points:10, week:"Week 12", mins:60,
+        what:"The six sections of your final project proposal, assembled as you answer, checked against each other.",
+        out:"A Word file you submit in Canvas.",
+        key:"inai5100-proposal", unit:"fields filled" }
+    ]
+  },
+  {
+    n: 8, q: "Will it survive contact with the real thing?", weeks: "Weeks 13–16", status: "planned",
+    blurb: "Volume, the room you present it in, and what happens after go-live. Pages for these weeks are not built yet.",
+    pages: [
+      { id:"volume", title:"Running it at volume", file:null, kind:"tutorial", week:"Week 13",
+        what:"What changes when a process runs over many records at once: partial failure, the item that poisons the run, and rate limits as a business constraint." },
+      { id:"theroom", title:"Making the case in the room", file:null, kind:"tutorial", week:"Week 14",
+        what:"The report and the presentation for a decision maker who has eight minutes." },
+      { id:"aftergolive", title:"After go-live", file:null, kind:"tutorial", week:"Weeks 15–16",
+        what:"The ninety-day review, the drift nobody watches for, and who keeps it running when the builder moves on." }
+    ]
+  }
+  ]
+};
+
+var KINDS = {
+  tutorial:   { label:"Tutorial",  note:"Not graded. Worked in class or on your own." },
+  assignment: { label:"Graded",    note:"You submit something from this page." },
+  tool:       { label:"Tool",      note:"Come back to it whenever you are building." },
+  reference:  { label:"Reference", note:"Read it through; nothing to save." }
+};
+
+if (typeof module !== "undefined") module.exports = { COURSE: COURSE, KINDS: KINDS };
+
+var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+
+var HK = "inai5100-home";          /* this page's own store: ticks + last opened */
+var home = { done: {}, seen: {} };
+(function(){
+  try{
+    var d = JSON.parse(localStorage.getItem(HK) || "");
+    if(d && typeof d === "object"){
+      if(d.done && typeof d.done === "object") home.done = d.done;
+      if(d.seen && typeof d.seen === "object") home.seen = d.seen;
+    }
+  }catch(e){}
+})();
+function saveHome(){ try{ localStorage.setItem(HK, JSON.stringify(home)); }catch(e){} }
+
+var PAGES = [];
+COURSE.stages.forEach(function(st){
+  st.pages.forEach(function(p){ p._stage = st; PAGES.push(p); });
+});
+
+/* ---------- read what each page saved, without knowing its internals ----------
+   Every lab writes one JSON blob under its own inai5100-* key. We do not parse
+   its meaning; we count how much is actually filled in, which is enough to tell
+   "untouched" from "being worked on" and to put a number on the card.          */
+function countFilled(v, depth){
+  if(depth > 6 || v == null) return 0;
+  if(typeof v === "string")  return v.trim() === "" ? 0 : 1;
+  if(typeof v === "number")  return isFinite(v) ? 1 : 0;
+  if(typeof v === "boolean") return v ? 1 : 0;
+  if(Array.isArray(v)){
+    var n = 0;
+    for(var i = 0; i < v.length; i++) n += countFilled(v[i], depth + 1);
+    return n;
+  }
+  if(typeof v === "object"){
+    var t = 0;
+    for(var k in v){ if(Object.prototype.hasOwnProperty.call(v, k)) t += countFilled(v[k], depth + 1); }
+    return t;
+  }
+  return 0;
+}
+function probe(p){
+  if(!p.key) return { has:false, n:0 };
+  var raw;
+  try{ raw = localStorage.getItem(p.key); }catch(e){ return { has:false, n:0, blocked:true }; }
+  if(raw == null || raw === "") return { has:false, n:0 };
+  var n;
+  try{ n = countFilled(JSON.parse(raw), 0); }
+  catch(e){ n = raw.trim() === "" ? 0 : 1; }      /* not JSON, but something is stored */
+  return { has: n > 0, n: n };
+}
+function statusOf(p){
+  if(!p.file) return "soon";
+  if(home.done[p.id]) return "done";
+  return probe(p).has ? "going" : "new";
+}
+
+/* ---------- counts ---------- */
+function counts(){
+  var live = PAGES.filter(function(p){ return p.file; });
+  var graded = live.filter(function(p){ return p.kind === "assignment"; });
+  var other  = live.filter(function(p){ return p.kind !== "assignment"; });
+  var dn = function(a){ return a.filter(function(p){ return statusOf(p) === "done"; }).length; };
+  var gn = function(a){ return a.filter(function(p){ return statusOf(p) === "going"; }).length; };
+  return { live:live, graded:graded, other:other,
+           gradedDone:dn(graded), otherDone:dn(other),
+           gradedGoing:gn(graded), otherGoing:gn(other) };
+}
+
+/* ---------- filtering ---------- */
+var filter = "all";
+function matches(p){
+  if(filter === "all") return true;
+  if(filter === "todo") return p.file && statusOf(p) !== "done";
+  return p.kind === filter;
+}
+
+/* ---------- rendering ---------- */
+function kindBadge(p){
+  var k = KINDS[p.kind] || KINDS.tutorial;
+  var label = k.label;
+  if(p.kind === "assignment" && p.points != null)
+    label = (typeof p.points === "number") ? (p.points + " pts") : String(p.points);
+  return '<span class="badge ' + esc(p.kind) + '" title="' + esc(k.note) + '">' + esc(label) + '</span>';
+}
+function stateHtml(p){
+  var st = statusOf(p);
+  if(st === "soon") return '<span class="soonlab">Not built yet</span>';
+  if(st === "done") return '<span class="state done"><span class="dot"></span>Done</span>';
+  if(st === "going"){
+    var pr = probe(p);
+    var sub = (p.unit && pr.n) ? '<span class="sub">' + pr.n + " " + esc(p.unit) + "</span>" : "";
+    return '<span class="state going"><span class="dot"></span>In progress' + sub + "</span>";
+  }
+  return '<span class="state"><span class="dot"></span>Not started</span>';
+}
+function cardHtml(p){
+  var st = statusOf(p);
+  if(st === "soon"){
+    return '<article class="pc soon">'
+      + '<div class="pc-top"><h3>' + esc(p.title) + "</h3>" + kindBadge(p) + "</div>"
+      + '<p class="what">' + esc(p.what) + "</p>"
+      + '<div class="facts"><span>' + esc(p.week) + "</span></div>"
+      + '<div class="pc-foot">' + stateHtml(p) + "</div></article>";
+  }
+  var facts = ['<span>' + esc(p.week) + "</span>"];
+  if(p.mins) facts.push("<span>~" + p.mins + " min</span>");
+  return '<article class="pc ' + (st === "done" ? "is-done" : st === "going" ? "is-going" : "") + '">'
+    + '<div class="pc-top"><h3>' + esc(p.title) + "</h3>" + kindBadge(p) + "</div>"
+    + '<p class="what">' + esc(p.what) + "</p>"
+    + (p.out ? '<p class="out">' + esc(p.out) + "</p>" : "")
+    + '<div class="facts">' + facts.join("") + "</div>"
+    + '<div class="pc-foot">' + stateHtml(p)
+    + '<span class="pc-act">'
+    + '<label class="tick"><input type="checkbox" data-done="' + esc(p.id) + '"'
+    + (st === "done" ? " checked" : "") + '><span>' + (st === "done" ? "Done" : "Mark done") + '</span></label>'
+    + '<a class="open" href="' + esc(p.file) + '" data-open="' + esc(p.id) + '">'
+    + (st === "new" ? "Start" : "Open") + "</a>"
+    + "</span></div></article>";
+}
+
+function render(){
+  /* header */
+  document.getElementById("mastKicker").textContent = COURSE.code + " · " + COURSE.term;
+  document.getElementById("mastTitle").textContent = COURSE.name;
+  document.getElementById("heroTerm").textContent = COURSE.code + " · " + COURSE.term;
+  document.getElementById("heroName").textContent = COURSE.name;
+  document.getElementById("heroWho").textContent = COURSE.instructor + " · " + COURSE.school;
+  document.getElementById("heroLine").textContent = COURSE.line;
+  document.getElementById("footLeft").textContent =
+    COURSE.code + " · " + COURSE.name + " · " + COURSE.instructor;
+
+  /* the arc */
+  var html = "", shown = 0;
+  COURSE.stages.forEach(function(st){
+    var vis = st.pages.filter(matches);
+    if(!vis.length) return;
+    shown += vis.length;
+    var live = st.pages.filter(function(p){ return p.file; });
+    var ndone = live.filter(function(p){ return statusOf(p) === "done"; }).length;
+    var cls = st.status === "planned" ? "planned"
+            : (live.length && ndone === live.length) ? "done"
+            : live.some(function(p){ return statusOf(p) !== "new"; }) ? "active" : "";
+    var prog = st.status === "planned" ? "Planned"
+             : ndone + " of " + live.length + " done";
+    html += '<section class="stage ' + cls + '" id="stage-' + st.n + '">'
+      + '<div class="spine"><div class="node">' + st.n + "</div></div>"
+      + '<div class="sbody">'
+      + '<h2 class="sq">' + esc(st.q) + "</h2>"
+      + '<div class="smeta"><span class="wk">' + esc(st.weeks) + '</span>'
+      + '<span class="sdone">' + esc(prog) + "</span></div>"
+      + '<p class="sblurb">' + esc(st.blurb) + "</p>"
+      + '<div class="cards">' + vis.map(cardHtml).join("") + "</div>"
+      + "</div></section>";
+  });
+  document.getElementById("arc").innerHTML = shown
+    ? html
+    : '<p class="empty-msg">Nothing matches that filter. Everything in this course is either a tutorial, a graded page or a tool — try &ldquo;Everything&rdquo;.</p>';
+
+  /* meters */
+  var c = counts();
+  var pct = function(a, b){ return b ? Math.round(a / b * 100) : 0; };
+  document.getElementById("mTut").textContent = c.otherDone + " / " + c.other.length;
+  document.getElementById("mGraded").textContent = c.gradedDone + " / " + c.graded.length;
+  document.getElementById("bTut").style.width = pct(c.otherDone, c.other.length) + "%";
+  document.getElementById("bGraded").style.width = pct(c.gradedDone, c.graded.length) + "%";
+
+  renderResume();
+}
+
+/* ---------- where to go next ---------- */
+function pickResume(){
+  var live = PAGES.filter(function(p){ return p.file; });
+  var seen = live.filter(function(p){ return home.seen[p.id]; })
+                 .sort(function(a, b){ return home.seen[b.id] - home.seen[a.id]; });
+  var lastOpen = seen.filter(function(p){ return statusOf(p) !== "done"; })[0];
+  if(lastOpen) return { p:lastOpen, lbl:"Pick up where you left off",
+    why:"You were last working on this one. Your answers are still saved in this browser." };
+  var going = live.filter(function(p){ return statusOf(p) === "going"; })[0];
+  if(going) return { p:going, lbl:"Unfinished", why:"This one has saved work in it that you have not marked done." };
+  var next = live.filter(function(p){ return statusOf(p) === "new"; })[0];
+  if(next) return { p:next, lbl: seen.length ? "Next up" : "Start here",
+    why: seen.length ? "The next page in the sequence you have not opened."
+                     : "The first page of the course. Everything after it builds on this one." };
+  return null;
+}
+function renderResume(){
+  var r = pickResume();
+  var link = document.getElementById("resumeLink");
+  if(!r){
+    document.getElementById("resumeLbl").textContent = "All done";
+    document.getElementById("resumeTitle").textContent = "Every page is marked done";
+    document.getElementById("resumeWhy").textContent =
+      "Nothing left in the sequence. The remaining stages are not built yet.";
+    link.style.display = "none";
+    return;
+  }
+  link.style.display = "";
+  document.getElementById("resumeLbl").textContent = r.lbl;
+  document.getElementById("resumeTitle").textContent = r.p.title;
+  document.getElementById("resumeWhy").textContent = r.why;
+  link.setAttribute("href", r.p.file);
+  link.setAttribute("data-open", r.p.id);
+  link.textContent = (statusOf(r.p) === "new" ? "Start" : "Open") + " — " + r.p.title;
+}
+
+/* ---------- interaction ---------- */
+document.addEventListener("change", function(e){
+  var id = e.target.getAttribute && e.target.getAttribute("data-done");
+  if(!id) return;
+  if(e.target.checked) home.done[id] = Date.now();
+  else delete home.done[id];
+  saveHome(); render();
+});
+document.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest("[data-open]") : null;
+  if(a){ home.seen[a.getAttribute("data-open")] = Date.now(); saveHome(); return; }
+  var chip = e.target.closest ? e.target.closest(".chip[data-f]") : null;
+  if(chip){
+    filter = chip.getAttribute("data-f");
+    var all = document.querySelectorAll(".chip[data-f]");
+    for(var i = 0; i < all.length; i++)
+      all[i].setAttribute("aria-pressed", all[i] === chip ? "true" : "false");
+    render();
+  }
+});
+
+/* ---------- light / dark ---------- */
+(function theme(){
+  var btn = document.getElementById("themeBtn");
+  var TK = "inai5100-theme";
+  function apply(mode){
+    if(mode) document.documentElement.setAttribute("data-theme", mode);
+    else document.documentElement.removeAttribute("data-theme");
+    var dark = mode === "dark" ||
+      (!mode && window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches);
+    btn.textContent = dark ? "Light" : "Dark";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem(TK); }catch(e){}
+  apply(saved === "dark" || saved === "light" ? saved : null);
+  btn.addEventListener("click", function(){
+    var dark = btn.getAttribute("aria-pressed") === "true";
+    var next = dark ? "light" : "dark";
+    try{ localStorage.setItem(TK, next); }catch(e){}
+    apply(next);
+  });
+})();
+
+render();
+
+</script>
+</body>
+</html>
