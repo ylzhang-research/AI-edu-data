@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Eight minutes with the person who decides: choose what goes on the slides, what goes in the appendix and what gets cut, then see whether they could decide.">
+<title>Eight Minutes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+
+
+
+:root{
+  --ink:#16202B; --ink-2:#3D4E5C; --ink-3:#6B7F8D;
+  --paper:#F2F5F6; --surface:#FFFFFF; --surface-2:#E9EFF1;
+  --rule:#D3DDE2; --rule-strong:#B4C3CB;
+  --accent:#0F6E6E; --accent-2:#0B5555; --accent-soft:#E0EFEE;
+  --keep:#9C5A00; --keep-soft:#FBEEDC;
+  --auto:#2C6349; --auto-soft:#E2EFE8;
+  --stop:#9B2C2C; --stop-soft:#F8E7E7;
+  --shadow:0 1px 2px rgba(22,32,43,.06),0 8px 24px -12px rgba(22,32,43,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#E6EDF1; --ink-2:#AFC0CB; --ink-3:#7D919F;
+    --paper:#0E151B; --surface:#161F27; --surface-2:#1D2831;
+    --rule:#2A3742; --rule-strong:#3B4B58;
+    --accent:#57BDB4; --accent-2:#7FD3CB; --accent-soft:#13302F;
+    --keep:#D89A4A; --keep-soft:#31251A;
+    --auto:#68B08C; --auto-soft:#16281F;
+    --stop:#DE8585; --stop-soft:#301A1A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#E6EDF1; --ink-2:#AFC0CB; --ink-3:#7D919F;
+  --paper:#0E151B; --surface:#161F27; --surface-2:#1D2831;
+  --rule:#2A3742; --rule-strong:#3B4B58;
+  --accent:#57BDB4; --accent-2:#7FD3CB; --accent-soft:#13302F;
+  --keep:#D89A4A; --keep-soft:#31251A;
+  --auto:#68B08C; --auto-soft:#16281F;
+  --stop:#DE8585; --stop-soft:#301A1A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------- masthead ---------- */
+header.mast{border-bottom:1px solid var(--rule);background:var(--surface)}
+.mast-in{max-width:1200px;margin:0 auto;padding:22px 24px 20px;
+  display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-size:29px;line-height:1.14;margin:0;font-weight:600;letter-spacing:-.017em;text-wrap:balance}
+.sub{margin:7px 0 0;color:var(--ink-2);font-size:15px;max-width:60ch}
+.idbox{display:flex;flex-direction:column;gap:5px;min-width:214px}
+.idbox label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.idrow{display:flex;gap:8px}
+input[type=text],select{
+  font-family:"IBM Plex Sans",sans-serif;font-size:14px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--surface);
+  color:var(--ink);min-width:0;width:100%}
+input[type=text]:focus-visible,select:focus-visible,button:focus-visible,.opt:focus-visible{
+  outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* ---------- progress rail ---------- */
+.rail{background:var(--surface-2);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:40}
+.rail-in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;gap:26px;
+  align-items:center;overflow-x:auto}
+.rail-grp{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.rail-name{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.pips{display:flex;gap:4px}
+.pip{width:22px;height:6px;border-radius:1px;background:var(--rule-strong);transition:background .18s}
+.pip.done{background:var(--auto)}
+.pip.miss{background:var(--stop)}
+.pip.here{background:var(--accent)}
+.rail-score{margin-left:auto;flex:0 0 auto;font-family:"IBM Plex Mono",monospace;
+  font-size:12px;color:var(--ink-2);white-space:nowrap}
+
+/* ---------- intro ---------- */
+.intro{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:22px 24px;margin:26px 0 0;box-shadow:var(--shadow)}
+.intro h2{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.intro p{margin:0 0 10px;color:var(--ink-2);font-size:15px;max-width:74ch}
+.intro p:last-child{margin-bottom:0}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.howto div{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.howto b{display:block;font-size:13.5px;margin-bottom:2px}
+.howto span{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- case ---------- */
+.case{margin-top:34px;scroll-margin-top:64px}
+.case-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+.case-kick{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.case-head h2{margin:5px 0 0;font-size:24px;font-weight:600;letter-spacing:-.015em}
+.case-head .org{margin:4px 0 0;color:var(--ink-3);font-size:14px;
+  font-family:"IBM Plex Mono",monospace}
+.case-body{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:920px){.case-body{grid-template-columns:1fr}}
+
+/* dossier */
+.dossier{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  overflow:hidden;box-shadow:var(--shadow)}
+@media (min-width:921px){.dossier{position:sticky;top:60px}}
+.dossier h3{margin:0;padding:12px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.dossier .ctx{padding:14px 16px;font-size:14.5px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.maptable{width:100%;border-collapse:collapse;font-size:13px}
+.maptable th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:600;
+  padding:9px 10px;border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.maptable td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.maptable tr:last-child td{border-bottom:none}
+.maptable td.n{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;width:26px}
+.maptable td.w{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  white-space:nowrap;font-size:12px}
+.maptable tr.waits{background:var(--keep-soft)}
+.maptable tr.waits td.w{color:var(--keep);font-weight:600}
+.dossier .note{padding:12px 16px;font-size:13px;color:var(--ink-3);border-top:1px solid var(--rule);
+  background:var(--surface-2)}
+
+/* decisions */
+.decks{display:flex;flex-direction:column;gap:16px}
+.dec{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:18px 20px;box-shadow:var(--shadow)}
+.dec.locked{opacity:.55}
+.dec-n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.dec h4{margin:5px 0 4px;font-size:17.5px;font-weight:600;letter-spacing:-.01em;line-height:1.32;text-wrap:balance}
+.dec .hint{margin:0 0 13px;font-size:14px;color:var(--ink-2)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:13px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);cursor:pointer;text-align:left;width:100%;
+  font:inherit;color:inherit;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--rule-strong);background:var(--surface-2)}
+.opt .box{flex:0 0 auto;width:17px;height:17px;border:1.5px solid var(--rule-strong);
+  border-radius:4px;margin-top:2px;display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1;color:var(--surface)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .box{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.opt.right{border-color:var(--auto);background:var(--auto-soft)}
+.opt.right .box{background:var(--auto);border-color:var(--auto)}
+.opt.wrong{border-color:var(--stop);background:var(--stop-soft)}
+.opt.wrong .box{background:var(--stop);border-color:var(--stop)}
+.opt:disabled{cursor:default}
+.opt .txt{font-size:14.5px;line-height:1.45}
+.opt .txt em{font-style:normal;color:var(--ink-3);display:block;font-size:13px;margin-top:2px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.go{font:inherit;font-size:14px;font-weight:600;padding:9px 17px;border-radius:6px;
+  border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+:root[data-theme="dark"] button.go{color:#0E151B}
+button.go:hover{background:var(--accent-2);border-color:var(--accent-2)}
+button.go:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{font:inherit;font-size:13.5px;padding:9px 14px;border-radius:6px;
+  border:1px solid var(--rule-strong);background:transparent;color:var(--ink-2);cursor:pointer}
+button.ghost:hover{border-color:var(--ink-3);color:var(--ink)}
+
+/* verdict */
+.verdict{margin-top:14px;border-left:3px solid var(--accent);background:var(--surface-2);
+  padding:13px 16px;border-radius:0 6px 6px 0}
+.verdict .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:600;margin-bottom:5px}
+.verdict.ok{border-left-color:var(--auto)} .verdict.ok .tag{color:var(--auto)}
+.verdict.no{border-left-color:var(--stop)} .verdict.no .tag{color:var(--stop)}
+.verdict p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.verdict p:last-child{margin-bottom:0}
+.verdict strong{color:var(--ink);font-weight:600}
+
+/* ---------- summary ---------- */
+.summary{margin-top:44px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:8px;padding:26px;box-shadow:var(--shadow)}
+.summary h2{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.015em}
+.summary .lede{margin:0 0 20px;color:var(--ink-2);font-size:15px;max-width:70ch}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.tally div{background:var(--surface);padding:13px 15px}
+.tally .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.tally .v{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-.02em}
+.reflect{margin-bottom:20px}
+.reflect label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.reflect .q{font-size:14px;color:var(--ink-2);margin-bottom:8px;max-width:74ch}
+textarea{width:100%;font-family:"IBM Plex Sans",sans-serif;font-size:14.5px;line-height:1.5;
+  padding:11px 12px;border:1px solid var(--rule-strong);border-radius:6px;
+  background:var(--surface);color:var(--ink);resize:vertical;min-height:92px}
+textarea:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.privacy{font-size:13.5px;color:var(--ink-3);margin:0 0 16px;max-width:74ch;
+  border-left:3px solid var(--keep);padding-left:12px}
+#submitMsg{margin-top:12px;font-size:14.5px}
+#submitMsg.good{color:var(--auto);font-weight:600}
+#submitMsg.bad{color:var(--stop)}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+
+.hero{max-width:1200px;margin:0 auto;padding:40px 24px 24px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:18ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:66ch}
+.nav{display:flex;gap:9px;flex-wrap:wrap}
+a.gobtn{display:inline-block;font-size:14px;font-weight:600;padding:10px 18px;border-radius:6px;
+  background:var(--accent);color:#fff;text-decoration:none;border:1px solid var(--accent);white-space:nowrap}
+:root[data-theme="dark"] a.gobtn{color:#0E151B}
+a.gobtn.alt{background:transparent;color:var(--accent);border-color:var(--rule-strong)}
+a.gobtn.alt:hover{background:var(--accent-soft);border-color:var(--accent)}
+section.blk{margin-top:40px;scroll-margin-top:20px}
+section.blk > h2{margin:0 0 5px;font-size:25px;font-weight:600;letter-spacing:-.018em;
+  border-top:2px solid var(--ink);padding-top:14px}
+section.blk > .say{margin:0 0 18px;font-size:16px;color:var(--ink-2);max-width:72ch}
+.pull{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:20px 0 0;
+  font-size:17.5px;line-height:1.45;max-width:68ch}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* incident */
+.inc{background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow);
+  overflow:hidden;margin-bottom:18px}
+.inc-head{padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.inc-n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;color:var(--accent)}
+.inc-head h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.012em}
+.inc .pad{padding:18px}
+.sym{border-left:3px solid var(--keep);background:var(--keep-soft);padding:12px 15px;border-radius:0 6px 6px 0;
+  margin-bottom:16px}
+.sym .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:600;color:var(--keep);margin-bottom:4px}
+.sym p{margin:0;font-size:15px;color:var(--ink)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media (max-width:820px){.panels{grid-template-columns:1fr}}
+.panel{border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+.panel h4{margin:0;padding:9px 13px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.11em;
+  text-transform:uppercase;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--rule);
+  background:var(--surface-2)}
+.kv{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.75;padding:11px 13px;margin:0;
+  white-space:pre-wrap;color:var(--ink)}
+.kv .k{color:var(--ink-3)}
+.kv .miss{color:var(--stop);font-weight:600}
+.kv .ok{color:var(--auto)}
+.errline{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--stop-soft);
+  color:var(--stop);padding:9px 13px;border-radius:5px;margin:0 0 16px;border:1px solid var(--stop)}
+.errline.none{background:var(--auto-soft);color:var(--auto);border-color:var(--auto)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);cursor:pointer;text-align:left;width:100%;font:inherit;
+  color:inherit;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--rule-strong);background:var(--surface-2)}
+.opt .box{flex:0 0 auto;width:17px;height:17px;border:1.5px solid var(--rule-strong);border-radius:4px;
+  margin-top:2px;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  line-height:1;color:var(--surface)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .box{background:var(--accent);border-color:var(--accent)}
+.opt.right{border-color:var(--auto);background:var(--auto-soft)}
+.opt.right .box{background:var(--auto);border-color:var(--auto)}
+.opt.wrong{border-color:var(--stop);background:var(--stop-soft)}
+.opt.wrong .box{background:var(--stop);border-color:var(--stop)}
+.opt:disabled{cursor:default}
+.opt .txt{font-size:14.5px;line-height:1.45}
+.opt .txt em{font-style:normal;color:var(--ink-3);display:block;font-size:13px;margin-top:2px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.go{font:inherit;font-size:14px;font-weight:600;padding:9px 17px;border-radius:6px;
+  border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+:root[data-theme="dark"] button.go{color:#0E151B}
+button.go:hover{background:var(--accent-2);border-color:var(--accent-2)}
+button.go:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{font:inherit;font-size:13.5px;padding:9px 14px;border-radius:6px;border:1px solid var(--rule-strong);
+  background:transparent;color:var(--ink-2);cursor:pointer}
+.verdict{margin-top:14px;border-left:3px solid var(--accent);background:var(--surface-2);padding:13px 16px;
+  border-radius:0 6px 6px 0}
+.verdict .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;margin-bottom:5px}
+.verdict.ok{border-left-color:var(--auto)} .verdict.ok .tag{color:var(--auto)}
+.verdict.no{border-left-color:var(--stop)} .verdict.no .tag{color:var(--stop)}
+.verdict p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)} .verdict p:last-child{margin:0}
+.verdict strong{color:var(--ink)}
+.fixrow{margin-top:13px;padding-top:12px;border-top:1px solid var(--rule)}
+.fixrow .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:600;color:var(--accent);margin-bottom:4px}
+.fixrow p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.tally div{background:var(--surface);padding:13px 15px}
+.tally .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.tally .v{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:17px 19px;box-shadow:var(--shadow)}
+.card .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:600}
+.card h4{margin:5px 0 6px;font-size:17px;font-weight:600}
+.card p{margin:0;font-size:14px;color:var(--ink-2)}
+.privacy{font-size:13.5px;color:var(--ink-3);margin:0 0 15px;max-width:74ch;border-left:3px solid var(--keep);padding-left:12px}
+#dlMsg{margin-top:11px;font-size:14.5px}
+#dlMsg.good{color:var(--auto);font-weight:600} #dlMsg.bad{color:var(--stop)}
+.idbox2{display:grid;grid-template-columns:1fr 160px;gap:10px;margin-bottom:16px}
+@media (max-width:560px){.idbox2{grid-template-columns:1fr}}
+.reflect label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.reflect .q{font-size:14px;color:var(--ink-2);margin-bottom:8px;max-width:74ch}
+textarea{width:100%;font-family:"IBM Plex Sans",sans-serif;font-size:14.5px;line-height:1.5;padding:11px 12px;
+  border:1px solid var(--rule-strong);border-radius:6px;background:var(--surface);color:var(--ink);
+  resize:vertical;min-height:88px}
+input[type=text],select{font-family:"IBM Plex Sans",sans-serif;font-size:14px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--surface);color:var(--ink);width:100%}
+
+
+/* ---------- handoff audit additions ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.told{background:var(--keep-soft);border:1px solid var(--rule);border-left:4px solid var(--keep);
+  border-radius:0 7px 7px 0;padding:15px 18px;margin-bottom:18px}
+.told .who{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--keep);font-weight:600;margin-bottom:5px}
+.told p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.told p em{font-style:italic}
+
+.specs{width:100%;border-collapse:collapse;font-size:13px}
+.specs th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:600;
+  padding:9px 12px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  white-space:nowrap;width:36%;vertical-align:top}
+.specs td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.specs tr:last-child th,.specs tr:last-child td{border-bottom:none}
+.specs td .mono{color:var(--ink);font-size:12.5px}
+.chain{display:flex;flex-direction:column;gap:5px}
+.chain span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink);
+  padding-left:14px;position:relative}
+.chain span::before{content:"\2193";position:absolute;left:0;top:-1px;color:var(--ink-3)}
+.chain span:first-child::before{content:"\25B6";font-size:9px;top:2px}
+.empty{color:var(--ink-3);font-style:italic}
+
+/* requisition list */
+.req{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.req .opt .txt{font-size:14.5px}
+.opt.must{border-color:var(--stop);background:var(--stop-soft)}
+.opt.must .box{background:var(--stop);border-color:var(--stop)}
+.opt.gotmust{border-color:var(--auto);background:var(--auto-soft)}
+.opt.gotmust .box{background:var(--auto);border-color:var(--auto)}
+.opt.noise{border-color:var(--rule);background:var(--surface-2);opacity:.78}
+.opt.noise .box{background:var(--ink-3);border-color:var(--ink-3)}
+.opt .tagline{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.11em;text-transform:uppercase;font-weight:600;margin-top:6px}
+.opt.gotmust .tagline{color:var(--auto)}
+.opt.must .tagline{color:var(--stop)}
+.opt.noise .tagline{color:var(--ink-3)}
+.opt.useful .tagline{color:var(--keep)}
+.opt.useful{border-color:var(--keep);background:var(--keep-soft)}
+.opt.useful .box{background:var(--keep);border-color:var(--keep)}
+.opt .because{display:block;font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+
+.counter{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3);
+  margin-bottom:12px}
+.counter b{color:var(--ink);font-weight:600}
+
+.fixrow{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px}
+.fixrow .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:4px}
+.fixrow p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+/* record builder */
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:6px}
+.rec .fld label{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
+.rec .fld .q{font-size:13px;color:var(--ink-3);margin-bottom:7px;line-height:1.45}
+.rec .fld textarea{min-height:76px}
+.carry{margin-top:26px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:15px 18px;border-radius:0 7px 7px 0}
+.carry .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.carry p{margin:0;font-size:15.5px;color:var(--ink);max-width:76ch}
+
+
+
+/* ---------- data lab additions ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.panes{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:980px){.panes{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+.pane > h3{margin:0;padding:11px 15px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);background:var(--surface-2);
+  display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pane > h3 .cnt{color:var(--accent)}
+.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+.dt th{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;font-weight:600;padding:8px 10px;
+  border-bottom:1px solid var(--rule);background:var(--surface-2);white-space:nowrap}
+.dt td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.dt tr:last-child td{border-bottom:none}
+.dt td.k{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);text-align:center;width:30px;
+  font-variant-numeric:tabular-nums}
+.dt td.m{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink);overflow-wrap:anywhere}
+.dt tr.chg td{background:var(--keep-soft)}
+.dt tr.chg td.k{color:var(--keep);font-weight:600}
+.dt tr.new td{background:var(--auto-soft)}
+.dt tr.new td.k{color:var(--auto);font-weight:600}
+.dt .ws{background:var(--stop-soft);border-radius:2px;padding:0 1px}
+.dt .note{color:var(--ink-3);font-style:italic;font-size:11.5px}
+
+/* step cards */
+.step{margin-top:30px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:22px 24px;box-shadow:var(--shadow);scroll-margin-top:66px}
+.step.locked{opacity:.45;pointer-events:none;filter:saturate(.4)}
+.step-n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.step h3{margin:5px 0 9px;font-size:21px;font-weight:600;letter-spacing:-.014em;line-height:1.28}
+.step .teach{margin:0 0 15px;font-size:15px;color:var(--ink-2);max-width:78ch}
+.step .teach em{color:var(--ink)}
+.lockmsg{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin:10px 0 0}
+
+/* run results */
+.res{margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.strip div{background:var(--surface);padding:10px 12px}
+.strip .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.strip .v{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px;letter-spacing:-.02em}
+.strip .v.bad{color:var(--stop)} .strip .v.good{color:var(--auto)} .strip .v.warn{color:var(--keep)}
+
+.runtbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;table-layout:fixed}
+.runtbl th{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;font-weight:600;padding:8px 10px;
+  border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.runtbl td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.runtbl tr:last-child td{border-bottom:none}
+.runtbl td.k{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);text-align:center;font-variant-numeric:tabular-nums}
+.runtbl td.f{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink);overflow-wrap:anywhere}
+.runtbl col.c0{width:34px} .runtbl col.c1{width:150px} .runtbl col.c2{width:150px}
+.runtbl col.c4{width:46px} .runtbl col.c5{width:84px}
+@media (max-width:860px){
+  .runtbl col.c1{width:110px} .runtbl col.c2{width:104px} .runtbl{font-size:12px}
+}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.07em;
+  text-transform:uppercase;font-weight:600;padding:3px 7px;border-radius:3px;white-space:nowrap}
+.pill.right{background:var(--auto-soft);color:var(--auto)}
+.pill.partial{background:var(--keep-soft);color:var(--keep)}
+.pill.wrong{background:var(--stop-soft);color:var(--stop)}
+
+.verd{border-left:3px solid var(--accent);background:var(--surface-2);padding:13px 16px;border-radius:0 6px 6px 0}
+.verd p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.verd p:last-child{margin-bottom:0}
+.verd strong{color:var(--ink);font-weight:600}
+.verd .onward{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px;font-size:14px;color:var(--ink)}
+
+/* free play */
+.cfggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+.cfggrid label{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;color:var(--ink-2)}
+.carry{margin-top:26px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:15px 18px;border-radius:0 7px 7px 0}
+.carry .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.carry p{margin:0;font-size:15.5px;color:var(--ink);max-width:76ch}
+
+
+
+/* ---------- cost baseline ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.step{margin-top:30px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:22px 24px;box-shadow:var(--shadow);scroll-margin-top:66px}
+.step.locked{opacity:.45;pointer-events:none;filter:saturate(.4)}
+.step-n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.step h3{margin:5px 0 9px;font-size:21px;font-weight:600;letter-spacing:-.014em;line-height:1.28}
+.step .teach{margin:0 0 16px;font-size:15px;color:var(--ink-2);max-width:78ch}
+.step .teach em{color:var(--ink);font-style:normal;font-weight:600}
+.lockmsg{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin:10px 0 0}
+
+/* inputs */
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:13px;margin-bottom:16px}
+.inw label{display:block;font-size:13px;font-weight:600;margin-bottom:3px;color:var(--ink)}
+.inw .u{font-size:11.5px;color:var(--ink-3);margin-bottom:5px;line-height:1.35}
+.inw input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:15px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--surface);color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.inw input:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* big number */
+.bignum{display:flex;gap:28px;align-items:baseline;flex-wrap:wrap;
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:7px;padding:16px 20px;margin-bottom:14px}
+.bignum .lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.bignum .n{font-size:34px;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums;
+  line-height:1.1;margin-top:2px}
+.bignum .n.good{color:var(--auto)} .bignum .n.bad{color:var(--stop)} .bignum .n.warn{color:var(--keep)}
+.bignum .sub{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.bignum > div{min-width:150px}
+
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px}
+.ledger th{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;font-weight:600;padding:8px 10px;
+  border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.ledger th.r,.ledger td.r{text-align:right;font-variant-numeric:tabular-nums}
+.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.ledger tr:last-child td{border-bottom:none}
+.ledger td.r{font-family:"IBM Plex Mono",monospace;color:var(--ink)}
+.ledger tr.kkeep td{background:var(--keep-soft)}
+.ledger tr.kadd td{background:var(--stop-soft)}
+.ledger tr.tot td{background:var(--surface-2);font-weight:600;border-top:2px solid var(--rule-strong)}
+.ledger tr.tot td{color:var(--ink)}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;
+  text-transform:uppercase;font-weight:600;padding:2px 6px;border-radius:3px;margin-right:8px}
+.tag.kkeep{background:var(--keep);color:#fff} .tag.kadd{background:var(--stop);color:#fff}
+:root[data-theme="dark"] .tag.kkeep,:root[data-theme="dark"] .tag.kadd{color:#0E151B}
+
+/* bar */
+.bars{margin-bottom:16px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:7px;font-size:13px}
+.bar .bl{width:168px;flex:0 0 auto;color:var(--ink-2);text-align:right}
+.bar .track{flex:1;height:22px;background:var(--surface-2);border-radius:3px;overflow:hidden;
+  border:1px solid var(--rule)}
+.bar .fill{height:100%;background:var(--accent)}
+.bar .fill.naive{background:var(--keep)} .bar .fill.today{background:var(--ink-3)}
+.bar .bv{width:92px;flex:0 0 auto;font-family:"IBM Plex Mono",monospace;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+
+.verd{border-left:3px solid var(--accent);background:var(--surface-2);padding:14px 17px;
+  border-radius:0 6px 6px 0;margin-top:16px}
+.verd .vt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:6px}
+.verd p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.verd p:last-child{margin-bottom:0}
+.verd strong{color:var(--ink);font-weight:600}
+.verd .onward{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px;font-size:14px;color:var(--ink)}
+
+.cred{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;font-weight:600;padding:3px 8px;border-radius:3px;margin-top:7px}
+.cred.high{background:var(--auto-soft);color:var(--auto)}
+.cred.medium{background:var(--keep-soft);color:var(--keep)}
+.cred.honest{background:var(--accent-soft);color:var(--accent)}
+.opt .because{display:block;font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+.opt .prove{display:block;font-size:13px;color:var(--ink);margin-top:6px;line-height:1.45}
+.opt .prove b{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px}
+
+.carry2{margin-top:26px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:15px 18px;border-radius:0 7px 7px 0}
+.carry2 .tg{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.carry2 p{margin:0;font-size:15.5px;color:var(--ink);max-width:76ch}
+
+
+/* ---------- eight minutes ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
+.nd{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;
+  box-shadow:var(--shadow);border-left:4px solid var(--rule-strong)}
+.nd.on{border-left-color:var(--auto)}
+.nd .q{font-size:16px;font-weight:600;margin:0 0 4px}
+.nd .b{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.nd .mtr{display:flex;gap:3px;margin-top:9px}
+.nd .mtr i{flex:1;height:6px;border-radius:2px;background:var(--rule)}
+.nd .mtr i.f{background:var(--accent)}
+.nd.on .mtr i.f{background:var(--auto)}
+.nd .cnt{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);margin-top:6px;display:block}
+.nd.on .cnt{color:var(--auto);font-weight:600}
+
+.clock{position:sticky;top:0;z-index:40;background:var(--surface-2);border-bottom:1px solid var(--rule)}
+.clock-in{max-width:1200px;margin:0 auto;padding:11px 24px;display:flex;gap:20px;align-items:center;
+  flex-wrap:wrap}
+.clock .big{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+.clock .big.over{color:var(--stop)}
+.tbar{flex:1 1 220px;min-width:160px;height:9px;border-radius:4px;background:var(--rule);overflow:hidden;
+  display:flex}
+.tbar i{display:block;height:100%}
+.tbar i.use{background:var(--accent)}
+.tbar i.waste{background:var(--keep)}
+.tbar i.over{background:var(--stop)}
+.clock .leg{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3)}
+.clock .leg b{color:var(--keep)}
+
+.pick{margin-top:22px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  box-shadow:var(--shadow);overflow:hidden}
+.pick > h3{margin:0;padding:12px 18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);border-bottom:1px solid var(--rule);font-weight:600}
+.blk2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:12px 18px;border-bottom:1px solid var(--rule)}
+.blk2:last-child{border-bottom:none}
+.blk2.on-slide{background:var(--accent-soft)}
+.blk2.on-appendix{background:var(--surface-2)}
+.blk2.lost{background:var(--stop-soft)}
+.blk2 .bt{font-size:15.5px;font-weight:600;margin:0;line-height:1.3}
+.blk2 .bd{margin:3px 0 0;font-size:13px;color:var(--ink-2);line-height:1.45;max-width:72ch}
+.blk2 .bm{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);margin-top:4px;
+  display:inline-block}
+.blk2 .bm.cut{color:var(--stop)}
+.seg{display:flex;gap:0;border:1px solid var(--rule-strong);border-radius:6px;overflow:hidden;
+  flex:0 0 auto}
+.seg button{font:inherit;font-size:12.5px;padding:7px 12px;border:none;cursor:pointer;
+  background:var(--surface);color:var(--ink-2);border-right:1px solid var(--rule-strong)}
+.seg button:last-child{border-right:none}
+.seg button:hover{background:var(--surface-2)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0E151B}
+.seg button.app[aria-pressed="true"]{background:var(--ink-3)}
+.seg button.cut[aria-pressed="true"]{background:var(--stop)}
+@media (max-width:620px){ .blk2{grid-template-columns:1fr} .seg{width:100%} .seg button{flex:1} }
+
+.deck2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:4px}
+.pane2{background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow);
+  overflow:hidden}
+.pane2 > h4{margin:0;padding:11px 15px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);border-bottom:1px solid var(--rule);font-weight:600}
+.pane2 ol,.pane2 ul{margin:0;padding:8px 15px 12px 32px}
+.pane2 li{font-size:14px;line-height:1.5;color:var(--ink);margin-bottom:4px}
+.pane2 li span{color:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+.pane2 li.gone{color:var(--stop)}
+.pane2 .none{padding:12px 15px;color:var(--ink-3);font-style:italic;font-size:13.5px;margin:0}
+
+.verd2{border-left:4px solid var(--accent);background:var(--accent-soft);padding:15px 18px;
+  border-radius:0 8px 8px 0;margin-bottom:16px}
+.verd2.ok{border-left-color:var(--auto);background:var(--auto-soft)}
+.verd2.no{border-left-color:var(--stop);background:var(--stop-soft)}
+.verd2.warn{border-left-color:var(--keep);background:var(--keep-soft)}
+.verd2 .vt{font-size:20px;font-weight:600;margin:0 0 5px;letter-spacing:-.012em}
+.verd2 p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+
+.qa{margin-top:16px}
+.qrow{border:1px solid var(--rule);border-radius:8px;padding:13px 16px;margin-bottom:10px;
+  background:var(--surface)}
+.qrow.good{border-color:var(--auto);background:var(--auto-soft)}
+.qrow.bad{border-color:var(--stop);background:var(--stop-soft)}
+.qrow .qq{margin:0;font-size:15.5px;font-weight:600;line-height:1.4}
+.qrow .qa2{margin:6px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}
+.qrow .qw{margin:5px 0 0;font-size:13px;color:var(--ink-3);line-height:1.45;
+  border-left:2px solid var(--rule-strong);padding-left:9px}
+
+.wastebox{border-left:3px solid var(--keep);background:var(--keep-soft);padding:12px 15px;
+  border-radius:0 6px 6px 0;margin-top:14px}
+.wastebox .tg{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--keep);font-weight:600;display:block;margin-bottom:3px}
+.wastebox p{margin:0;font-size:14.5px;color:var(--ink);line-height:1.5}
+
+.carry2 .tg{display:block}
+
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div>
+      <p class="eyebrow">INAI 5100 &middot; Will It Survive?</p>
+      <h1 style="font-size:25px">Eight Minutes</h1>
+    </div>
+    <div class="nav">
+      <a class="gobtn alt" href="./proposal.html">The Proposal</a>
+      <a class="gobtn alt" href="./business-case.html">The Business Case</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <p class="eyebrow">Tutorial &middot; not graded</p>
+  <h1>Eight Minutes</h1>
+  <p class="lede">You have eight minutes and one person who can approve your project. There are seventeen things you could say and room for about half of them. Choose what goes on the slides, what goes in the appendix, and what gets cut &mdash; then find out whether they could decide.</p>
+</div>
+
+<div class="clock"><div class="clock-in">
+  <span class="big" id="clk">0.0 / 8.0 min</span>
+  <span class="tbar" id="tbar"></span>
+  <span class="leg" id="leg">nothing on the slides yet</span>
+</div></div>
+
+<div class="wrap">
+
+  <section class="blk" style="margin-top:6px">
+    <h2>What the person across the table is doing</h2>
+    <p class="say">They are not evaluating your project. They are deciding whether they can act, and they can only act once they have three things. If any one of the three is missing when your eight minutes are up, they cannot say yes &mdash; so they say &ldquo;this is great, send me the deck,&rdquo; and your project dies of politeness six weeks later.</p>
+    <div class="needs" id="needs"></div>
+    <p class="pull">Almost nobody fails this by saying something wrong. They fail it by spending four of their eight minutes on the part they are proudest of &mdash; how the thing works &mdash; which answers none of the three.</p>
+  </section>
+
+  <section class="blk">
+    <h2>The appendix is not the bin</h2>
+    <div class="grid2">
+      <div class="card" style="border-color:var(--stop)">
+        <div class="lbl" style="color:var(--stop)">What students think</div>
+        <h4>Cut means delete</h4>
+        <p>Anything that will not fit gets dropped, so when the hard question arrives there is nothing to turn to and the answer is &ldquo;I can follow up on that.&rdquo;</p>
+      </div>
+      <div class="card" style="border-color:var(--auto)">
+        <div class="lbl" style="color:var(--auto)">What it actually is</div>
+        <h4>The armoury</h4>
+        <p>Everything you cut goes behind the last slide. Being asked a hard question you have a slide for is the best thing that can happen to you in that room.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>Build the eight minutes</h2>
+    <p class="say">Seventeen things you could say, in a sensible running order &mdash; the page keeps them in that order, so what you are choosing is what is <em>in</em> rather than what comes first. The ask is last, which means if you overrun, the ask is what they never hear.</p>
+    <div class="pick"><h3>Every slide you could put in</h3><div id="blocks"></div></div>
+  </section>
+
+  <section class="blk" id="resultblk" style="display:none">
+    <h2>In the room</h2>
+    <div id="result"></div>
+  </section>
+
+  <section class="summary" id="saveblock">
+    <h2>Your plan</h2>
+    <p class="lede">Download this and use it to build the real deck for your final presentation. The slide list, the appendix list, and the three questions you should expect.</p>
+    <div class="tally">
+      <div><div class="k">On the slides</div><div class="v" id="tSlides">0</div></div>
+      <div><div class="k">Minutes used</div><div class="v" id="tMins">0</div></div>
+      <div><div class="k">Needs answered</div><div class="v" id="tNeeds">0<span style="font-size:15px;color:var(--ink-3)">/3</span></div></div>
+      <div><div class="k">In the appendix</div><div class="v" id="tApp">0</div></div>
+    </div>
+    <div class="idbox2">
+      <div><label for="who" style="display:block;font-size:14.5px;font-weight:600;margin-bottom:4px">Your name</label>
+        <input type="text" id="who" placeholder="Last, First" autocomplete="name"></div>
+      <div><label for="sect" style="display:block;font-size:14.5px;font-weight:600;margin-bottom:4px">Section</label>
+        <select id="sect"><option value="">Choose&hellip;</option><option value="001">001 &mdash; in class</option><option value="OL1">OL1 &mdash; online</option></select></div>
+    </div>
+    <div class="reflect">
+      <label for="r0">Which slide was hardest to cut, and what did you do with it?</label>
+      <p class="q">Name it, and say whether it went to the appendix or went entirely. The things we most want to say are usually the things that serve us rather than the reader.</p>
+      <textarea id="r0" placeholder="The hardest one to cut was&hellip;"></textarea>
+    </div>
+    <p class="privacy">Nothing on this page is sent anywhere. Your work stays in your browser until you download it. Keep your examples general &mdash; describe roles rather than naming people, and keep anything confidential to your employer out of it.</p>
+    <div class="acts">
+      <button class="go" id="dlBtn">Download my plan</button>
+      <button class="ghost" id="cpBtn">Copy instead</button>
+      <button class="ghost" id="rsBtn">Reset the deck</button>
+    </div>
+    <p id="dlMsg"></p>
+    <div class="carry2">
+      <div class="tg">The one thing to carry</div>
+      <p>Nobody has ever approved a project because the diagram was thorough. They approve it because they understood it, believed the number, and knew what you were asking them for &mdash; in that order, with time to spare.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>INAI 5100 &middot; AI in Business Operations &middot; Dr. Lucy Zhang</span>
+    <span class="mono">Eight Minutes</span>
+  </footer>
+</div>
+
+<script>
+/* ---------- eight minutes in front of the person who decides ---------- */
+var BUDGET = 8;            /* minutes of airtime */
+
+/* The three things a decision maker needs before they can say yes. */
+var NEEDS = [
+ {k:"what",    label:"Do I understand what this is?", need:4, missing:"a clear picture of what this is",
+  blurb:"What the problem is, who has it, and why it is worth a conversation now."},
+ {k:"believe", label:"Should I believe the number?",  need:6, missing:"a reason to believe the number",
+  blurb:"Where the figure came from, what it turns into, and what you are not claiming."},
+ {k:"ask",     label:"What are you asking me for?",   need:4, missing:"anything specific to say yes to",
+  blurb:"The decision you want, who else has to agree, and by when."}
+];
+
+/* Canonical running order. The page keeps slides in this order; what the
+   student controls is what is in them. The ask is last on purpose. */
+var BLOCKS = [
+ {id:"problem", t:"The problem, in one sentence", mins:1,
+  d:"Who is doing what by hand, how often, and how long it takes them.",
+  e:{what:3}},
+ {id:"whynow", t:"Why now, rather than next year", mins:0.5,
+  d:"The thing that changed — volume went up, somebody left, a system was replaced.",
+  e:{what:2}},
+ {id:"demo", t:"Thirty seconds of it working", mins:1.5,
+  d:"A short recording or three screenshots. Not a live demo; live demos fail in rooms.",
+  e:{what:2}},
+ {id:"howmake", t:"How the platform works", mins:2,
+  d:"What Make is, how scenarios are built, what a module is.",
+  e:{}},
+ {id:"architecture", t:"The module-by-module diagram", mins:2,
+  d:"Every step in the scenario, with the connectors drawn in.",
+  e:{}},
+ {id:"credentials", t:"What you learned building it", mins:1,
+  d:"Your own development, the course, the badge.",
+  e:{}},
+ {id:"today", t:"What it costs today", mins:1,
+  d:"Volume, minutes per item, loaded cost, error rate — and where each figure came from.",
+  e:{believe:3}},
+ {id:"gross", t:"The headline saving", mins:0.5,
+  d:"“This saves four hundred hours a year.” The big number, on its own.",
+  e:{}},
+ {id:"disposition", t:"What the saved hours turn into", mins:1,
+  d:"Headcount, redeployment, capacity or quality — named, with what has to be true.",
+  e:{believe:3}},
+ {id:"cost", t:"What it costs to run", mins:0.5,
+  d:"The plan it needs at full volume, the operations, the maintenance time.",
+  e:{believe:2}},
+ {id:"limits", t:"What it does not fix", mins:1,
+  d:"Two specific things, one of which they might have assumed was covered.",
+  e:{believe:2}},
+ {id:"alternatives", t:"What else you considered", mins:1,
+  d:"Doing nothing, hiring, buying something, fixing the process instead.",
+  e:{believe:2}},
+ {id:"risk", t:"Who answers for it when it is wrong", mins:1,
+  d:"The tier, the accountable role, the controls in place and the ones missing.",
+  e:{believe:1}},
+ {id:"measure", t:"What you would measure at ninety days", mins:1,
+  d:"Two observable numbers, including the one that would mean this was not worth doing.",
+  e:{believe:2}},
+ {id:"team", t:"Who would own it, and who has to agree", mins:0.5,
+  d:"The accountable role, and the one other person whose sign-off you need.",
+  e:{ask:2}},
+ {id:"timeline", t:"When it would be live", mins:0.5,
+  d:"Build time, a pilot, and the date it would be doing the work.",
+  e:{ask:1}},
+ {id:"theask", t:"The ask", mins:0.5,
+  d:"The specific decision you want from this person, and by when you need it.",
+  e:{ask:4}}
+];
+
+var BY_ID = {};
+BLOCKS.forEach(function(b){ BY_ID[b.id] = b; });
+
+/* Questions they get asked afterwards. The first three that apply are asked. */
+var QUESTIONS = [
+ {id:"q-risk",  needs:"risk",
+  q:"“When this gets one wrong, who finds out, and who answers for it?”",
+  why:"Nobody approves an automated decision without knowing where the accountability sits."},
+ {id:"q-cost",  needs:"cost",
+  q:"“What does it cost to run, once it is doing all of this?”",
+  why:"A saving with no running cost beside it reads as half an answer."},
+ {id:"q-alt",   needs:"alternatives",
+  q:"“Did you look at just buying something that already does this?”",
+  why:"If you have not considered the alternatives, they will assume you have not looked."},
+ {id:"q-limit", needs:"limits",
+  q:"“What does this not fix?”",
+  why:"They will find the gap eventually. Far better that they find it with you in the room."},
+ {id:"q-base",  needs:"today",
+  q:"“Where did that number actually come from?”",
+  why:"The baseline is the first thing a finance-minded reader tests."},
+ {id:"q-arch",  needs:"architecture",
+  q:"“How does it actually work — can you walk me through it?”",
+  why:"Asked out of interest rather than doubt. Have the diagram ready, but do not lead with it."},
+ {id:"q-meas",  needs:"measure",
+  q:"“How will we know in three months whether this worked?”",
+  why:"The question that turns an approval into a commitment."}
+];
+
+/* ---------- the model ---------- */
+function place(state, id){ return state[id] || "cut"; }
+
+function run(state){
+  var onSlides = BLOCKS.filter(function(b){ return place(state, b.id) === "slide"; });
+  var appendix = BLOCKS.filter(function(b){ return place(state, b.id) === "appendix"; });
+
+  /* the meeting ends at eight minutes, wherever you have got to */
+  var used = 0, delivered = [], lost = [];
+  onSlides.forEach(function(b){
+    if(used + b.mins <= BUDGET + 1e-9){ used += b.mins; delivered.push(b); }
+    else { lost.push(b); }
+  });
+
+  var score = {what:0, believe:0, ask:0};
+  var wasted = 0;
+  delivered.forEach(function(b){
+    var any = false;
+    for(var k in b.e){ score[k] = (score[k] || 0) + b.e[k]; any = true; }
+    if(!any) wasted += b.mins;
+  });
+
+  var met = NEEDS.filter(function(n){ return score[n.k] >= n.need; });
+  var unmet = NEEDS.filter(function(n){ return score[n.k] < n.need; });
+
+  /* the questions, and whether you can answer them */
+  var inDeck = {};
+  delivered.concat(appendix).forEach(function(b){ inDeck[b.id] = true; });
+  var onSlideIds = {};
+  delivered.forEach(function(b){ onSlideIds[b.id] = true; });
+  var asked = QUESTIONS.filter(function(q){ return !onSlideIds[q.needs]; }).slice(0, 3);
+  asked = asked.map(function(q){
+    return {q:q, answered: !!inDeck[q.needs], src: BY_ID[q.needs]};
+  });
+
+  var decided = unmet.length === 0;
+  return {
+    used: Math.round(used * 10) / 10,
+    over: lost.length > 0,
+    delivered: delivered, lost: lost, appendix: appendix,
+    score: score, met: met, unmet: unmet,
+    wasted: Math.round(wasted * 10) / 10,
+    asked: asked,
+    answered: asked.filter(function(a){ return a.answered; }).length,
+    decided: decided,
+    verdict: verdictOf(decided, unmet, lost, asked)
+  };
+}
+
+function verdictOf(decided, unmet, lost, asked){
+  var missed = asked.filter(function(a){ return !a.answered; }).length;
+  if(!decided){
+    var first = unmet[0];
+    var tail = lost.length
+      ? " And you overran \u2014 the meeting ended before " + lost.length + " of your slides, which is where some of that was."
+      : "";
+    return {k:"no", t:"No decision.",
+      p:"They never got " + first.missing +
+        ". You will get \u201cthis is great \u2014 send me the deck,\u201d which is how a proposal dies of politeness." + tail};
+  }
+  if(lost.length){
+    return {k:"warn",
+      t:"A decision, but you ran out of room.",
+      p:"You got the three answers out, but the meeting ended before " + lost.length +
+        " of your slides. In a real room that is the moment somebody looks at their watch."};
+  }
+  if(missed === 0){
+    return {k:"ok",
+      t:"A decision, and you held the questions.",
+      p:"All three answers landed inside the time, and every question they asked was one you had a slide for. This is what the appendix is for."};
+  }
+  return {k:"ok",
+    t:"A decision.",
+    p:"The three answers landed inside the time. " + missed + " question" + (missed === 1 ? "" : "s") +
+      " came up that you had cut entirely — you promised to follow up, and the moment passed."};
+}
+
+if (typeof module !== "undefined")
+  module.exports = {BLOCKS, NEEDS, QUESTIONS, BUDGET, run, BY_ID};
+
+var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+var PLACES = [["slide","On a slide"], ["appendix","Appendix"], ["cut","Cut"]];
+var state = {};
+var restoring = false;
+var IDS = ["who","sect","r0"];
+var mins = function(n){ return (Math.round(n * 10) / 10).toString().replace(/\.0$/, ""); };
+
+/* ---------- static render ---------- */
+document.getElementById("blocks").innerHTML = BLOCKS.map(function(b){
+  return '<div class="blk2" id="b-' + b.id + '">'
+    + "<div>"
+    + '<p class="bt">' + esc(b.t) + "</p>"
+    + '<p class="bd">' + esc(b.d) + "</p>"
+    + '<span class="bm" id="m-' + b.id + '">' + mins(b.mins) + " min</span>"
+    + "</div>"
+    + '<span class="seg" role="group" aria-label="' + esc(b.t) + '">'
+    + PLACES.map(function(pl){
+        return '<button type="button" class="' + (pl[0] === "appendix" ? "app" : pl[0] === "cut" ? "cut" : "")
+          + '" data-b="' + b.id + '" data-p="' + pl[0] + '" aria-pressed="false">' + esc(pl[1]) + "</button>";
+      }).join("")
+    + "</span></div>";
+}).join("");
+
+document.getElementById("needs").innerHTML = NEEDS.map(function(n){
+  return '<div class="nd" id="n-' + n.k + '">'
+    + '<p class="q">' + esc(n.label) + "</p>"
+    + '<p class="b">' + esc(n.blurb) + "</p>"
+    + '<span class="mtr" id="mt-' + n.k + '"></span>'
+    + '<span class="cnt" id="c-' + n.k + '"></span></div>';
+}).join("");
+
+/* ---------- interaction ---------- */
+document.getElementById("blocks").addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("button[data-b]") : null;
+  if(!btn) return;
+  var id = btn.getAttribute("data-b"), pl = btn.getAttribute("data-p");
+  state[id] = pl;
+  update(); persist();
+});
+IDS.forEach(function(id){
+  var el = document.getElementById(id);
+  el.addEventListener("input", persist);
+  el.addEventListener("change", persist);
+});
+
+/* ---------- update ---------- */
+function update(){
+  var r = run(state);
+
+  /* the picker */
+  BLOCKS.forEach(function(b){
+    var pl = state[b.id] || "cut";
+    var row = document.getElementById("b-" + b.id);
+    var lost = r.lost.indexOf(b) >= 0;
+    row.className = "blk2" + (lost ? " lost" : pl === "slide" ? " on-slide" : pl === "appendix" ? " on-appendix" : "");
+    var chosen = state[b.id];          /* undefined until they actually choose */
+    var btns = row.querySelectorAll("button[data-b]");
+    for(var i = 0; i < btns.length; i++)
+      btns[i].setAttribute("aria-pressed",
+        chosen && btns[i].getAttribute("data-p") === chosen ? "true" : "false");
+    var m = document.getElementById("m-" + b.id);
+    m.textContent = lost ? mins(b.mins) + " min — past the eight-minute mark"
+                         : mins(b.mins) + " min";
+    m.className = "bm" + (lost ? " cut" : "");
+  });
+
+  /* the clock */
+  var clk = document.getElementById("clk");
+  clk.textContent = mins(r.used) + " / " + BUDGET + ".0 min";
+  clk.className = "big" + (r.over ? " over" : "");
+  var useful = Math.max(0, r.used - r.wasted);
+  var over = r.lost.reduce(function(a, b){ return a + b.mins; }, 0);
+  var tot = Math.max(BUDGET, r.used + over);
+  document.getElementById("tbar").innerHTML =
+      '<i class="use" style="width:' + (useful / tot * 100) + '%"></i>'
+    + '<i class="waste" style="width:' + (r.wasted / tot * 100) + '%"></i>'
+    + '<i class="over" style="width:' + (over / tot * 100) + '%"></i>';
+  document.getElementById("leg").innerHTML = r.delivered.length
+    ? (r.wasted ? "<b>" + mins(r.wasted) + " min</b> answering none of the three"
+                : "every minute is answering one of the three")
+      + (r.lost.length ? " · " + r.lost.length + " slide" + (r.lost.length === 1 ? "" : "s") + " past the buzzer" : "")
+    : "nothing on the slides yet";
+
+  /* the three needs */
+  NEEDS.forEach(function(n){
+    var got = r.score[n.k] || 0;
+    var box = document.getElementById("n-" + n.k);
+    box.className = "nd" + (got >= n.need ? " on" : "");
+    var pips = "";
+    for(var i = 0; i < n.need; i++) pips += '<i class="' + (i < got ? "f" : "") + '"></i>';
+    document.getElementById("mt-" + n.k).innerHTML = pips;
+    document.getElementById("c-" + n.k).textContent =
+      got >= n.need ? "answered" : got ? "partly answered" : "not answered";
+  });
+
+  /* the tally */
+  document.getElementById("tSlides").textContent = String(r.delivered.length);
+  document.getElementById("tMins").textContent = mins(r.used);
+  document.getElementById("tNeeds").innerHTML = r.met.length + '<span style="font-size:15px;color:var(--ink-3)">/3</span>';
+  document.getElementById("tApp").textContent = String(r.appendix.length);
+
+  renderResult(r);
+}
+
+function renderResult(r){
+  var blk = document.getElementById("resultblk");
+  if(!r.delivered.length){ blk.style.display = "none"; return; }
+  blk.style.display = "";
+
+  var slides = r.delivered.map(function(b, i){
+    return "<li>" + esc(b.t) + ' <span>' + mins(b.mins) + " min</span></li>";
+  }).join("");
+  var lost = r.lost.map(function(b){
+    return '<li class="gone">' + esc(b.t) + " <span>never reached</span></li>";
+  }).join("");
+  var app = r.appendix.map(function(b){ return "<li>" + esc(b.t) + "</li>"; }).join("");
+
+  var qa = r.asked.map(function(a){
+    return '<div class="qrow ' + (a.answered ? "good" : "bad") + '">'
+      + '<p class="qq">' + esc(a.q.q) + "</p>"
+      + '<p class="qa2">' + (a.answered
+          ? "You turn to your appendix slide — “" + esc(a.src.t).toLowerCase() + "” — and answer it."
+          : "You cut it entirely. You say you will follow up, and the moment passes.")
+      + "</p>"
+      + '<p class="qw">' + esc(a.q.why) + "</p></div>";
+  }).join("");
+
+  document.getElementById("result").innerHTML =
+      '<div class="verd2 ' + r.verdict.k + '"><p class="vt">' + esc(r.verdict.t) + "</p>"
+    + "<p>" + esc(r.verdict.p) + "</p></div>"
+    + (r.wasted >= 2
+        ? '<div class="wastebox"><span class="tg">Where the time went</span><p>'
+          + mins(r.wasted) + " of your " + mins(r.used)
+          + " minutes went to slides that answer none of the three questions. That is the most common way an eight-minute slot is lost, and it is always spent on the part we are proudest of.</p></div>"
+        : "")
+    + '<div class="deck2" style="margin-top:16px">'
+    + '<div class="pane2"><h4>The eight minutes, in order</h4>'
+    + (slides || lost ? "<ol>" + slides + lost + "</ol>" : '<p class="none">Nothing on the slides yet.</p>')
+    + "</div>"
+    + '<div class="pane2"><h4>Behind the last slide</h4>'
+    + (app ? "<ul>" + app + "</ul>" : '<p class="none">Nothing in the appendix. Every question below is one you cannot answer.</p>')
+    + "</div></div>"
+    + '<div class="qa"><h3 style="font-size:18px;font-weight:600;margin:20px 0 4px">Then they ask you three questions</h3>'
+    + '<p class="say" style="margin-bottom:12px">Chosen from what you did not put on a slide. Having an appendix slide for one of these is worth more than any slide you could have added.</p>'
+    + qa + "</div>";
+}
+
+/* ---------- export ---------- */
+function asText(){
+  var r = run(state);
+  var name = document.getElementById("who").value.trim() || "(no name)";
+  var sect = document.getElementById("sect").value || "(no section)";
+  var bar = new Array(63).join("=");
+  var o = "INAI 5100 - EIGHT MINUTES\nPresentation plan\n" + name + "  |  Section " + sect + "\n\n" + bar + "\n";
+  o += "\nTHE EIGHT MINUTES (" + mins(r.used) + " of " + BUDGET + " used)\n\n";
+  r.delivered.forEach(function(b, i){ o += "  " + (i + 1) + ". " + b.t + "  [" + mins(b.mins) + " min]\n"; });
+  if(!r.delivered.length) o += "  (nothing)\n";
+  if(r.lost.length){
+    o += "\n  NEVER REACHED - the meeting ended first:\n";
+    r.lost.forEach(function(b){ o += "    - " + b.t + "\n"; });
+  }
+  o += "\nBEHIND THE LAST SLIDE\n\n";
+  if(r.appendix.length) r.appendix.forEach(function(b){ o += "  - " + b.t + "\n"; });
+  else o += "  (nothing)\n";
+  o += "\n" + bar + "\nWHAT THEY NEEDED\n\n";
+  NEEDS.forEach(function(n){
+    var got = r.score[n.k] || 0;
+    o += "  " + (got >= n.need ? "[x] " : "[ ] ") + n.label + "\n";
+  });
+  o += "\n  Verdict: " + r.verdict.t + "\n  " + r.verdict.p + "\n";
+  if(r.wasted) o += "\n  " + mins(r.wasted) + " minute(s) went to slides answering none of the three.\n";
+  o += "\n" + bar + "\nBE READY FOR THESE THREE QUESTIONS\n";
+  r.asked.forEach(function(a){
+    o += "\n  " + a.q.q + "\n";
+    o += "    " + (a.answered ? "You have an appendix slide for this: " + a.src.t
+                              : "YOU CANNOT ANSWER THIS - it is cut entirely. Consider an appendix slide.") + "\n";
+    o += "    Why they ask: " + a.q.why + "\n";
+  });
+  o += "\n" + bar + "\nTHE HARDEST ONE TO CUT\n  "
+     + (document.getElementById("r0").value.trim() || "(not answered)") + "\n";
+  return o;
+}
+function ghDownload(filename, text){
+  try{
+    var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    return true;
+  }catch(e){ return false; }
+}
+document.getElementById("dlBtn").addEventListener("click", function(){
+  var msg = document.getElementById("dlMsg"); msg.className = ""; msg.textContent = "";
+  var name = document.getElementById("who").value.trim();
+  if(!name){ msg.className = "bad"; msg.textContent = "Add your name first."; document.getElementById("who").focus(); return; }
+  if(!document.getElementById("sect").value){ msg.className = "bad"; msg.textContent = "Choose your section."; document.getElementById("sect").focus(); return; }
+  var safe = name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "plan";
+  var r = run(state);
+  if(ghDownload("eight-minutes-" + safe + ".txt", asText())){
+    msg.className = r.decided ? "good" : "bad";
+    msg.textContent = r.decided
+      ? "Downloaded. Build the real deck from the list in it."
+      : "Downloaded — but as it stands they could not decide. Worth another pass before you build the real deck.";
+  } else {
+    msg.className = "bad";
+    msg.textContent = "Your browser blocked the download. Use “Copy instead”.";
+  }
+});
+document.getElementById("cpBtn").addEventListener("click", function(){
+  var msg = document.getElementById("dlMsg"); msg.className = ""; msg.textContent = "";
+  var text = asText();
+  var done = function(okq){
+    msg.className = okq ? "good" : "bad";
+    msg.textContent = okq ? "Copied. Paste it wherever you are drafting the deck."
+                          : "Couldn't copy automatically. Select the plan above and copy it by hand.";
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+  else {
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      var okq = document.execCommand("copy"); document.body.removeChild(ta); done(okq);
+    }catch(e){ done(false); }
+  }
+});
+document.getElementById("rsBtn").addEventListener("click", function(){
+  var msg = document.getElementById("dlMsg");
+  if(this.getAttribute("data-armed") !== "1"){
+    this.setAttribute("data-armed", "1"); this.textContent = "Click again to clear the deck";
+    msg.className = ""; msg.textContent = "This empties the slides and the appendix. Your name and your note stay.";
+    var self = this;
+    setTimeout(function(){ self.setAttribute("data-armed", "0"); self.textContent = "Reset the deck"; }, 6000);
+    return;
+  }
+  this.setAttribute("data-armed", "0"); this.textContent = "Reset the deck";
+  Object.keys(state).forEach(function(k){ delete state[k]; });
+  update(); persist();
+  msg.className = ""; msg.textContent = "Cleared.";
+});
+
+/* ---------- remember ---------- */
+var BK = "inai5100-eightmin";
+function persist(){
+  if(restoring) return;
+  try{
+    var d = {state: state};
+    IDS.forEach(function(id){ d[id] = document.getElementById(id).value; });
+    localStorage.setItem(BK, JSON.stringify(d));
+  }catch(e){}
+}
+(function restore(){
+  var d;
+  try{ d = JSON.parse(localStorage.getItem(BK) || ""); }catch(e){ d = null; }
+  if(!d) return;
+  restoring = true;
+  IDS.forEach(function(id){ if(typeof d[id] === "string") document.getElementById(id).value = d[id]; });
+  if(d.state && typeof d.state === "object"){
+    BLOCKS.forEach(function(b){
+      var v = d.state[b.id];
+      if(v === "slide" || v === "appendix" || v === "cut") state[b.id] = v;
+    });
+  }
+  restoring = false;
+})();
+update();
+
+</script>
+</body>
+</html>
