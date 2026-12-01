@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An honest inventory of what a semester of AI in Business Operations leaves you able to do, and the résumé lines you can defend.">
+<title>What You Can Now Do</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+
+
+
+:root{
+  --ink:#16202B; --ink-2:#3D4E5C; --ink-3:#6B7F8D;
+  --paper:#F2F5F6; --surface:#FFFFFF; --surface-2:#E9EFF1;
+  --rule:#D3DDE2; --rule-strong:#B4C3CB;
+  --accent:#0F6E6E; --accent-2:#0B5555; --accent-soft:#E0EFEE;
+  --keep:#9C5A00; --keep-soft:#FBEEDC;
+  --auto:#2C6349; --auto-soft:#E2EFE8;
+  --stop:#9B2C2C; --stop-soft:#F8E7E7;
+  --shadow:0 1px 2px rgba(22,32,43,.06),0 8px 24px -12px rgba(22,32,43,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#E6EDF1; --ink-2:#AFC0CB; --ink-3:#7D919F;
+    --paper:#0E151B; --surface:#161F27; --surface-2:#1D2831;
+    --rule:#2A3742; --rule-strong:#3B4B58;
+    --accent:#57BDB4; --accent-2:#7FD3CB; --accent-soft:#13302F;
+    --keep:#D89A4A; --keep-soft:#31251A;
+    --auto:#68B08C; --auto-soft:#16281F;
+    --stop:#DE8585; --stop-soft:#301A1A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#E6EDF1; --ink-2:#AFC0CB; --ink-3:#7D919F;
+  --paper:#0E151B; --surface:#161F27; --surface-2:#1D2831;
+  --rule:#2A3742; --rule-strong:#3B4B58;
+  --accent:#57BDB4; --accent-2:#7FD3CB; --accent-soft:#13302F;
+  --keep:#D89A4A; --keep-soft:#31251A;
+  --auto:#68B08C; --auto-soft:#16281F;
+  --stop:#DE8585; --stop-soft:#301A1A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------- masthead ---------- */
+header.mast{border-bottom:1px solid var(--rule);background:var(--surface)}
+.mast-in{max-width:1200px;margin:0 auto;padding:22px 24px 20px;
+  display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-size:29px;line-height:1.14;margin:0;font-weight:600;letter-spacing:-.017em;text-wrap:balance}
+.sub{margin:7px 0 0;color:var(--ink-2);font-size:15px;max-width:60ch}
+.idbox{display:flex;flex-direction:column;gap:5px;min-width:214px}
+.idbox label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.idrow{display:flex;gap:8px}
+input[type=text],select{
+  font-family:"IBM Plex Sans",sans-serif;font-size:14px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--surface);
+  color:var(--ink);min-width:0;width:100%}
+input[type=text]:focus-visible,select:focus-visible,button:focus-visible,.opt:focus-visible{
+  outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* ---------- progress rail ---------- */
+.rail{background:var(--surface-2);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:40}
+.rail-in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;gap:26px;
+  align-items:center;overflow-x:auto}
+.rail-grp{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.rail-name{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.pips{display:flex;gap:4px}
+.pip{width:22px;height:6px;border-radius:1px;background:var(--rule-strong);transition:background .18s}
+.pip.done{background:var(--auto)}
+.pip.miss{background:var(--stop)}
+.pip.here{background:var(--accent)}
+.rail-score{margin-left:auto;flex:0 0 auto;font-family:"IBM Plex Mono",monospace;
+  font-size:12px;color:var(--ink-2);white-space:nowrap}
+
+/* ---------- intro ---------- */
+.intro{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:22px 24px;margin:26px 0 0;box-shadow:var(--shadow)}
+.intro h2{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.intro p{margin:0 0 10px;color:var(--ink-2);font-size:15px;max-width:74ch}
+.intro p:last-child{margin-bottom:0}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.howto div{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.howto b{display:block;font-size:13.5px;margin-bottom:2px}
+.howto span{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- case ---------- */
+.case{margin-top:34px;scroll-margin-top:64px}
+.case-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+.case-kick{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.case-head h2{margin:5px 0 0;font-size:24px;font-weight:600;letter-spacing:-.015em}
+.case-head .org{margin:4px 0 0;color:var(--ink-3);font-size:14px;
+  font-family:"IBM Plex Mono",monospace}
+.case-body{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:920px){.case-body{grid-template-columns:1fr}}
+
+/* dossier */
+.dossier{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  overflow:hidden;box-shadow:var(--shadow)}
+@media (min-width:921px){.dossier{position:sticky;top:60px}}
+.dossier h3{margin:0;padding:12px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.dossier .ctx{padding:14px 16px;font-size:14.5px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.maptable{width:100%;border-collapse:collapse;font-size:13px}
+.maptable th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:600;
+  padding:9px 10px;border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.maptable td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.maptable tr:last-child td{border-bottom:none}
+.maptable td.n{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;width:26px}
+.maptable td.w{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;
+  white-space:nowrap;font-size:12px}
+.maptable tr.waits{background:var(--keep-soft)}
+.maptable tr.waits td.w{color:var(--keep);font-weight:600}
+.dossier .note{padding:12px 16px;font-size:13px;color:var(--ink-3);border-top:1px solid var(--rule);
+  background:var(--surface-2)}
+
+/* decisions */
+.decks{display:flex;flex-direction:column;gap:16px}
+.dec{background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:18px 20px;box-shadow:var(--shadow)}
+.dec.locked{opacity:.55}
+.dec-n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.dec h4{margin:5px 0 4px;font-size:17.5px;font-weight:600;letter-spacing:-.01em;line-height:1.32;text-wrap:balance}
+.dec .hint{margin:0 0 13px;font-size:14px;color:var(--ink-2)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:13px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);cursor:pointer;text-align:left;width:100%;
+  font:inherit;color:inherit;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--rule-strong);background:var(--surface-2)}
+.opt .box{flex:0 0 auto;width:17px;height:17px;border:1.5px solid var(--rule-strong);
+  border-radius:4px;margin-top:2px;display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1;color:var(--surface)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .box{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.opt.right{border-color:var(--auto);background:var(--auto-soft)}
+.opt.right .box{background:var(--auto);border-color:var(--auto)}
+.opt.wrong{border-color:var(--stop);background:var(--stop-soft)}
+.opt.wrong .box{background:var(--stop);border-color:var(--stop)}
+.opt:disabled{cursor:default}
+.opt .txt{font-size:14.5px;line-height:1.45}
+.opt .txt em{font-style:normal;color:var(--ink-3);display:block;font-size:13px;margin-top:2px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.go{font:inherit;font-size:14px;font-weight:600;padding:9px 17px;border-radius:6px;
+  border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+:root[data-theme="dark"] button.go{color:#0E151B}
+button.go:hover{background:var(--accent-2);border-color:var(--accent-2)}
+button.go:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{font:inherit;font-size:13.5px;padding:9px 14px;border-radius:6px;
+  border:1px solid var(--rule-strong);background:transparent;color:var(--ink-2);cursor:pointer}
+button.ghost:hover{border-color:var(--ink-3);color:var(--ink)}
+
+/* verdict */
+.verdict{margin-top:14px;border-left:3px solid var(--accent);background:var(--surface-2);
+  padding:13px 16px;border-radius:0 6px 6px 0}
+.verdict .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:600;margin-bottom:5px}
+.verdict.ok{border-left-color:var(--auto)} .verdict.ok .tag{color:var(--auto)}
+.verdict.no{border-left-color:var(--stop)} .verdict.no .tag{color:var(--stop)}
+.verdict p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.verdict p:last-child{margin-bottom:0}
+.verdict strong{color:var(--ink);font-weight:600}
+
+/* ---------- summary ---------- */
+.summary{margin-top:44px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:8px;padding:26px;box-shadow:var(--shadow)}
+.summary h2{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.015em}
+.summary .lede{margin:0 0 20px;color:var(--ink-2);font-size:15px;max-width:70ch}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.tally div{background:var(--surface);padding:13px 15px}
+.tally .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.tally .v{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-.02em}
+.reflect{margin-bottom:20px}
+.reflect label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.reflect .q{font-size:14px;color:var(--ink-2);margin-bottom:8px;max-width:74ch}
+textarea{width:100%;font-family:"IBM Plex Sans",sans-serif;font-size:14.5px;line-height:1.5;
+  padding:11px 12px;border:1px solid var(--rule-strong);border-radius:6px;
+  background:var(--surface);color:var(--ink);resize:vertical;min-height:92px}
+textarea:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.privacy{font-size:13.5px;color:var(--ink-3);margin:0 0 16px;max-width:74ch;
+  border-left:3px solid var(--keep);padding-left:12px}
+#submitMsg{margin-top:12px;font-size:14.5px}
+#submitMsg.good{color:var(--auto);font-weight:600}
+#submitMsg.bad{color:var(--stop)}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+
+.hero{max-width:1200px;margin:0 auto;padding:40px 24px 24px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:18ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:66ch}
+.nav{display:flex;gap:9px;flex-wrap:wrap}
+a.gobtn{display:inline-block;font-size:14px;font-weight:600;padding:10px 18px;border-radius:6px;
+  background:var(--accent);color:#fff;text-decoration:none;border:1px solid var(--accent);white-space:nowrap}
+:root[data-theme="dark"] a.gobtn{color:#0E151B}
+a.gobtn.alt{background:transparent;color:var(--accent);border-color:var(--rule-strong)}
+a.gobtn.alt:hover{background:var(--accent-soft);border-color:var(--accent)}
+section.blk{margin-top:40px;scroll-margin-top:20px}
+section.blk > h2{margin:0 0 5px;font-size:25px;font-weight:600;letter-spacing:-.018em;
+  border-top:2px solid var(--ink);padding-top:14px}
+section.blk > .say{margin:0 0 18px;font-size:16px;color:var(--ink-2);max-width:72ch}
+.pull{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:20px 0 0;
+  font-size:17.5px;line-height:1.45;max-width:68ch}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* incident */
+.inc{background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow);
+  overflow:hidden;margin-bottom:18px}
+.inc-head{padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.inc-n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;color:var(--accent)}
+.inc-head h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.012em}
+.inc .pad{padding:18px}
+.sym{border-left:3px solid var(--keep);background:var(--keep-soft);padding:12px 15px;border-radius:0 6px 6px 0;
+  margin-bottom:16px}
+.sym .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:600;color:var(--keep);margin-bottom:4px}
+.sym p{margin:0;font-size:15px;color:var(--ink)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media (max-width:820px){.panels{grid-template-columns:1fr}}
+.panel{border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+.panel h4{margin:0;padding:9px 13px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.11em;
+  text-transform:uppercase;font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--rule);
+  background:var(--surface-2)}
+.kv{font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.75;padding:11px 13px;margin:0;
+  white-space:pre-wrap;color:var(--ink)}
+.kv .k{color:var(--ink-3)}
+.kv .miss{color:var(--stop);font-weight:600}
+.kv .ok{color:var(--auto)}
+.errline{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--stop-soft);
+  color:var(--stop);padding:9px 13px;border-radius:5px;margin:0 0 16px;border:1px solid var(--stop)}
+.errline.none{background:var(--auto-soft);color:var(--auto);border-color:var(--auto)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);cursor:pointer;text-align:left;width:100%;font:inherit;
+  color:inherit;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--rule-strong);background:var(--surface-2)}
+.opt .box{flex:0 0 auto;width:17px;height:17px;border:1.5px solid var(--rule-strong);border-radius:4px;
+  margin-top:2px;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  line-height:1;color:var(--surface)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .box{background:var(--accent);border-color:var(--accent)}
+.opt.right{border-color:var(--auto);background:var(--auto-soft)}
+.opt.right .box{background:var(--auto);border-color:var(--auto)}
+.opt.wrong{border-color:var(--stop);background:var(--stop-soft)}
+.opt.wrong .box{background:var(--stop);border-color:var(--stop)}
+.opt:disabled{cursor:default}
+.opt .txt{font-size:14.5px;line-height:1.45}
+.opt .txt em{font-style:normal;color:var(--ink-3);display:block;font-size:13px;margin-top:2px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.go{font:inherit;font-size:14px;font-weight:600;padding:9px 17px;border-radius:6px;
+  border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+:root[data-theme="dark"] button.go{color:#0E151B}
+button.go:hover{background:var(--accent-2);border-color:var(--accent-2)}
+button.go:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{font:inherit;font-size:13.5px;padding:9px 14px;border-radius:6px;border:1px solid var(--rule-strong);
+  background:transparent;color:var(--ink-2);cursor:pointer}
+.verdict{margin-top:14px;border-left:3px solid var(--accent);background:var(--surface-2);padding:13px 16px;
+  border-radius:0 6px 6px 0}
+.verdict .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;margin-bottom:5px}
+.verdict.ok{border-left-color:var(--auto)} .verdict.ok .tag{color:var(--auto)}
+.verdict.no{border-left-color:var(--stop)} .verdict.no .tag{color:var(--stop)}
+.verdict p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)} .verdict p:last-child{margin:0}
+.verdict strong{color:var(--ink)}
+.fixrow{margin-top:13px;padding-top:12px;border-top:1px solid var(--rule)}
+.fixrow .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:600;color:var(--accent);margin-bottom:4px}
+.fixrow p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.tally div{background:var(--surface);padding:13px 15px}
+.tally .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.tally .v{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-.02em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:17px 19px;box-shadow:var(--shadow)}
+.card .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:600}
+.card h4{margin:5px 0 6px;font-size:17px;font-weight:600}
+.card p{margin:0;font-size:14px;color:var(--ink-2)}
+.privacy{font-size:13.5px;color:var(--ink-3);margin:0 0 15px;max-width:74ch;border-left:3px solid var(--keep);padding-left:12px}
+#dlMsg{margin-top:11px;font-size:14.5px}
+#dlMsg.good{color:var(--auto);font-weight:600} #dlMsg.bad{color:var(--stop)}
+.idbox2{display:grid;grid-template-columns:1fr 160px;gap:10px;margin-bottom:16px}
+@media (max-width:560px){.idbox2{grid-template-columns:1fr}}
+.reflect label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.reflect .q{font-size:14px;color:var(--ink-2);margin-bottom:8px;max-width:74ch}
+textarea{width:100%;font-family:"IBM Plex Sans",sans-serif;font-size:14.5px;line-height:1.5;padding:11px 12px;
+  border:1px solid var(--rule-strong);border-radius:6px;background:var(--surface);color:var(--ink);
+  resize:vertical;min-height:88px}
+input[type=text],select{font-family:"IBM Plex Sans",sans-serif;font-size:14px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--surface);color:var(--ink);width:100%}
+
+
+/* ---------- handoff audit additions ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.told{background:var(--keep-soft);border:1px solid var(--rule);border-left:4px solid var(--keep);
+  border-radius:0 7px 7px 0;padding:15px 18px;margin-bottom:18px}
+.told .who{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--keep);font-weight:600;margin-bottom:5px}
+.told p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.told p em{font-style:italic}
+
+.specs{width:100%;border-collapse:collapse;font-size:13px}
+.specs th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:600;
+  padding:9px 12px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  white-space:nowrap;width:36%;vertical-align:top}
+.specs td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.specs tr:last-child th,.specs tr:last-child td{border-bottom:none}
+.specs td .mono{color:var(--ink);font-size:12.5px}
+.chain{display:flex;flex-direction:column;gap:5px}
+.chain span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink);
+  padding-left:14px;position:relative}
+.chain span::before{content:"\2193";position:absolute;left:0;top:-1px;color:var(--ink-3)}
+.chain span:first-child::before{content:"\25B6";font-size:9px;top:2px}
+.empty{color:var(--ink-3);font-style:italic}
+
+/* requisition list */
+.req{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.req .opt .txt{font-size:14.5px}
+.opt.must{border-color:var(--stop);background:var(--stop-soft)}
+.opt.must .box{background:var(--stop);border-color:var(--stop)}
+.opt.gotmust{border-color:var(--auto);background:var(--auto-soft)}
+.opt.gotmust .box{background:var(--auto);border-color:var(--auto)}
+.opt.noise{border-color:var(--rule);background:var(--surface-2);opacity:.78}
+.opt.noise .box{background:var(--ink-3);border-color:var(--ink-3)}
+.opt .tagline{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.11em;text-transform:uppercase;font-weight:600;margin-top:6px}
+.opt.gotmust .tagline{color:var(--auto)}
+.opt.must .tagline{color:var(--stop)}
+.opt.noise .tagline{color:var(--ink-3)}
+.opt.useful .tagline{color:var(--keep)}
+.opt.useful{border-color:var(--keep);background:var(--keep-soft)}
+.opt.useful .box{background:var(--keep);border-color:var(--keep)}
+.opt .because{display:block;font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+
+.counter{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3);
+  margin-bottom:12px}
+.counter b{color:var(--ink);font-weight:600}
+
+.fixrow{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px}
+.fixrow .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:4px}
+.fixrow p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+/* record builder */
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:6px}
+.rec .fld label{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
+.rec .fld .q{font-size:13px;color:var(--ink-3);margin-bottom:7px;line-height:1.45}
+.rec .fld textarea{min-height:76px}
+.carry{margin-top:26px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:15px 18px;border-radius:0 7px 7px 0}
+.carry .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.carry p{margin:0;font-size:15.5px;color:var(--ink);max-width:76ch}
+
+
+
+/* ---------- data lab additions ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.panes{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:980px){.panes{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+.pane > h3{margin:0;padding:11px 15px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);background:var(--surface-2);
+  display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pane > h3 .cnt{color:var(--accent)}
+.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+.dt th{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;font-weight:600;padding:8px 10px;
+  border-bottom:1px solid var(--rule);background:var(--surface-2);white-space:nowrap}
+.dt td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.dt tr:last-child td{border-bottom:none}
+.dt td.k{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);text-align:center;width:30px;
+  font-variant-numeric:tabular-nums}
+.dt td.m{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink);overflow-wrap:anywhere}
+.dt tr.chg td{background:var(--keep-soft)}
+.dt tr.chg td.k{color:var(--keep);font-weight:600}
+.dt tr.new td{background:var(--auto-soft)}
+.dt tr.new td.k{color:var(--auto);font-weight:600}
+.dt .ws{background:var(--stop-soft);border-radius:2px;padding:0 1px}
+.dt .note{color:var(--ink-3);font-style:italic;font-size:11.5px}
+
+/* step cards */
+.step{margin-top:30px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:22px 24px;box-shadow:var(--shadow);scroll-margin-top:66px}
+.step.locked{opacity:.45;pointer-events:none;filter:saturate(.4)}
+.step-n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.step h3{margin:5px 0 9px;font-size:21px;font-weight:600;letter-spacing:-.014em;line-height:1.28}
+.step .teach{margin:0 0 15px;font-size:15px;color:var(--ink-2);max-width:78ch}
+.step .teach em{color:var(--ink)}
+.lockmsg{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin:10px 0 0}
+
+/* run results */
+.res{margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.strip div{background:var(--surface);padding:10px 12px}
+.strip .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.strip .v{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px;letter-spacing:-.02em}
+.strip .v.bad{color:var(--stop)} .strip .v.good{color:var(--auto)} .strip .v.warn{color:var(--keep)}
+
+.runtbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;table-layout:fixed}
+.runtbl th{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;font-weight:600;padding:8px 10px;
+  border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.runtbl td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.runtbl tr:last-child td{border-bottom:none}
+.runtbl td.k{font-family:"IBM Plex Mono",monospace;color:var(--ink-3);text-align:center;font-variant-numeric:tabular-nums}
+.runtbl td.f{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink);overflow-wrap:anywhere}
+.runtbl col.c0{width:34px} .runtbl col.c1{width:150px} .runtbl col.c2{width:150px}
+.runtbl col.c4{width:46px} .runtbl col.c5{width:84px}
+@media (max-width:860px){
+  .runtbl col.c1{width:110px} .runtbl col.c2{width:104px} .runtbl{font-size:12px}
+}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.07em;
+  text-transform:uppercase;font-weight:600;padding:3px 7px;border-radius:3px;white-space:nowrap}
+.pill.right{background:var(--auto-soft);color:var(--auto)}
+.pill.partial{background:var(--keep-soft);color:var(--keep)}
+.pill.wrong{background:var(--stop-soft);color:var(--stop)}
+
+.verd{border-left:3px solid var(--accent);background:var(--surface-2);padding:13px 16px;border-radius:0 6px 6px 0}
+.verd p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.verd p:last-child{margin-bottom:0}
+.verd strong{color:var(--ink);font-weight:600}
+.verd .onward{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px;font-size:14px;color:var(--ink)}
+
+/* free play */
+.cfggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+.cfggrid label{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;color:var(--ink-2)}
+.carry{margin-top:26px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:15px 18px;border-radius:0 7px 7px 0}
+.carry .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.carry p{margin:0;font-size:15.5px;color:var(--ink);max-width:76ch}
+
+
+
+/* ---------- cost baseline ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:38px 24px 20px}
+.hero h1{font-size:38px;letter-spacing:-.025em;max-width:20ch}
+.hero .lede{margin:13px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.step{margin-top:30px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:22px 24px;box-shadow:var(--shadow);scroll-margin-top:66px}
+.step.locked{opacity:.45;pointer-events:none;filter:saturate(.4)}
+.step-n{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.step h3{margin:5px 0 9px;font-size:21px;font-weight:600;letter-spacing:-.014em;line-height:1.28}
+.step .teach{margin:0 0 16px;font-size:15px;color:var(--ink-2);max-width:78ch}
+.step .teach em{color:var(--ink);font-style:normal;font-weight:600}
+.lockmsg{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin:10px 0 0}
+
+/* inputs */
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:13px;margin-bottom:16px}
+.inw label{display:block;font-size:13px;font-weight:600;margin-bottom:3px;color:var(--ink)}
+.inw .u{font-size:11.5px;color:var(--ink-3);margin-bottom:5px;line-height:1.35}
+.inw input{width:100%;font-family:"IBM Plex Mono",monospace;font-size:15px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--surface);color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.inw input:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* big number */
+.bignum{display:flex;gap:28px;align-items:baseline;flex-wrap:wrap;
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:7px;padding:16px 20px;margin-bottom:14px}
+.bignum .lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.bignum .n{font-size:34px;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums;
+  line-height:1.1;margin-top:2px}
+.bignum .n.good{color:var(--auto)} .bignum .n.bad{color:var(--stop)} .bignum .n.warn{color:var(--keep)}
+.bignum .sub{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.bignum > div{min-width:150px}
+
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px}
+.ledger th{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);text-align:left;font-weight:600;padding:8px 10px;
+  border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.ledger th.r,.ledger td.r{text-align:right;font-variant-numeric:tabular-nums}
+.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.ledger tr:last-child td{border-bottom:none}
+.ledger td.r{font-family:"IBM Plex Mono",monospace;color:var(--ink)}
+.ledger tr.kkeep td{background:var(--keep-soft)}
+.ledger tr.kadd td{background:var(--stop-soft)}
+.ledger tr.tot td{background:var(--surface-2);font-weight:600;border-top:2px solid var(--rule-strong)}
+.ledger tr.tot td{color:var(--ink)}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;
+  text-transform:uppercase;font-weight:600;padding:2px 6px;border-radius:3px;margin-right:8px}
+.tag.kkeep{background:var(--keep);color:#fff} .tag.kadd{background:var(--stop);color:#fff}
+:root[data-theme="dark"] .tag.kkeep,:root[data-theme="dark"] .tag.kadd{color:#0E151B}
+
+/* bar */
+.bars{margin-bottom:16px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:7px;font-size:13px}
+.bar .bl{width:168px;flex:0 0 auto;color:var(--ink-2);text-align:right}
+.bar .track{flex:1;height:22px;background:var(--surface-2);border-radius:3px;overflow:hidden;
+  border:1px solid var(--rule)}
+.bar .fill{height:100%;background:var(--accent)}
+.bar .fill.naive{background:var(--keep)} .bar .fill.today{background:var(--ink-3)}
+.bar .bv{width:92px;flex:0 0 auto;font-family:"IBM Plex Mono",monospace;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+
+.verd{border-left:3px solid var(--accent);background:var(--surface-2);padding:14px 17px;
+  border-radius:0 6px 6px 0;margin-top:16px}
+.verd .vt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:6px}
+.verd p{margin:0 0 9px;font-size:14.5px;color:var(--ink-2)}
+.verd p:last-child{margin-bottom:0}
+.verd strong{color:var(--ink);font-weight:600}
+.verd .onward{border-top:1px solid var(--rule);margin-top:11px;padding-top:10px;font-size:14px;color:var(--ink)}
+
+.cred{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;font-weight:600;padding:3px 8px;border-radius:3px;margin-top:7px}
+.cred.high{background:var(--auto-soft);color:var(--auto)}
+.cred.medium{background:var(--keep-soft);color:var(--keep)}
+.cred.honest{background:var(--accent-soft);color:var(--accent)}
+.opt .because{display:block;font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+.opt .prove{display:block;font-size:13px;color:var(--ink);margin-top:6px;line-height:1.45}
+.opt .prove b{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px}
+
+.carry2{margin-top:26px;border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:15px 18px;border-radius:0 7px 7px 0}
+.carry2 .tg{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.carry2 p{margin:0;font-size:15.5px;color:var(--ink);max-width:76ch}
+
+
+/* ---------- what you can now do ---------- */
+.hero{max-width:1200px;margin:0 auto;padding:40px 24px 20px}
+.hero h1{font-size:40px;letter-spacing:-.026em;max-width:20ch}
+.hero .lede{margin:14px 0 0;font-size:17.5px;line-height:1.5;color:var(--ink-2);max-width:68ch}
+
+.bands{max-width:1200px;margin:22px auto 0;padding:0 24px;display:flex;gap:18px;flex-wrap:wrap;
+  font-size:13px;color:var(--ink-3)}
+.bands b{color:var(--ink-2);font-weight:600}
+
+.cap{margin-top:16px;background:var(--surface);border:1px solid var(--rule);border-radius:9px;
+  box-shadow:var(--shadow);padding:17px 20px}
+.cap.l1{border-left:4px solid var(--keep)}
+.cap.l2{border-left:4px solid var(--auto)}
+.cap.l0{opacity:.72}
+.cap-top{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.cap h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.012em;line-height:1.3}
+.cap .wk{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;flex:0 0 auto}
+.cap .d{margin:6px 0 13px;font-size:14.5px;line-height:1.5;color:var(--ink-2);max-width:82ch}
+.lvls{display:flex;gap:0;border:1px solid var(--rule-strong);border-radius:7px;overflow:hidden;
+  max-width:560px}
+.lvls button{font:inherit;font-size:12.5px;padding:8px 12px;border:none;cursor:pointer;flex:1;
+  background:var(--surface);color:var(--ink-2);border-right:1px solid var(--rule-strong);
+  text-align:center;line-height:1.3}
+.lvls button:last-child{border-right:none}
+.lvls button:hover{background:var(--surface-2)}
+.lvls button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+:root[data-theme="dark"] .lvls button[aria-pressed="true"]{color:#0E151B}
+.lvls button.b0[aria-pressed="true"]{background:var(--ink-3)}
+.lvls button.b1[aria-pressed="true"]{background:var(--keep)}
+.lvls button.b2[aria-pressed="true"]{background:var(--auto)}
+@media (max-width:620px){ .lvls{flex-direction:column;max-width:none} .lvls button{border-right:none;border-bottom:1px solid var(--rule-strong)} }
+
+.said{margin-top:13px;border-left:3px solid var(--auto);background:var(--auto-soft);
+  padding:11px 14px;border-radius:0 6px 6px 0}
+.said.soft{border-left-color:var(--keep);background:var(--keep-soft)}
+.said .tg{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:600;color:var(--auto);display:block;margin-bottom:3px}
+.said.soft .tg{color:var(--keep)}
+.said p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.nope{margin-top:9px;border-left:3px solid var(--stop);background:var(--stop-soft);
+  padding:10px 14px;border-radius:0 6px 6px 0}
+.nope .tg{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:600;color:var(--stop);display:block;margin-bottom:3px}
+.nope p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.nope b{color:var(--ink);font-weight:600}
+
+.chk{border-left:4px solid var(--accent);background:var(--accent-soft);padding:15px 18px;
+  border-radius:0 8px 8px 0;margin-bottom:18px}
+.chk.ok{border-left-color:var(--auto);background:var(--auto-soft)}
+.chk.warn{border-left-color:var(--keep);background:var(--keep-soft)}
+.chk.no{border-left-color:var(--stop);background:var(--stop-soft)}
+.chk .ct{font-size:19px;font-weight:600;margin:0 0 5px;letter-spacing:-.012em}
+.chk p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+
+.outbox{background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;
+  padding:20px 24px;margin-bottom:16px}
+.outbox h4{margin:0 0 9px;font-size:12px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.outbox ul{margin:0;padding-left:20px}
+.outbox li{font-size:15px;line-height:1.55;color:var(--ink);margin-bottom:7px}
+.outbox p{margin:0;font-size:15px;line-height:1.62;color:var(--ink)}
+.outbox .none{color:var(--ink-3);font-style:italic;font-size:14px}
+
+.closing{margin-top:34px;border-top:2px solid var(--ink);padding-top:22px}
+.closing h2{margin:0 0 10px;font-size:25px;font-weight:600;letter-spacing:-.018em}
+.closing p{font-size:16px;line-height:1.6;color:var(--ink-2);max-width:74ch;margin:0 0 12px}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:18px 0 0}
+.due div{background:var(--surface);padding:13px 16px}
+.due .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.due .v{font-size:15.5px;font-weight:600;margin-top:3px;display:block;line-height:1.35}
+.due .s{font-size:13px;color:var(--ink-2);margin-top:4px;display:block;line-height:1.45}
+.carry2 .tg{display:block}
+
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div>
+      <p class="eyebrow">INAI 5100 &middot; Week 16</p>
+      <h1 style="font-size:25px">What You Can Now Do</h1>
+    </div>
+    <div class="nav">
+      <a class="gobtn alt" href="./index.html">Course home</a>
+      <a class="gobtn alt" href="./eight-minutes.html">Eight Minutes</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <p class="eyebrow">The last page &middot; not graded</p>
+  <h1>What you can now do</h1>
+  <p class="lede">Sixteen weeks ago, most of you could not do any of this. This page is not a victory lap &mdash; it is an inventory, written for the conversation you will have in January with a manager, an interviewer, or yourself. Mark each one honestly and it will write the lines for you.</p>
+</div>
+
+<div class="wrap">
+
+  <section class="blk" style="margin-top:22px">
+    <h2>Why honesty is the whole exercise here</h2>
+    <p class="say">The temptation on a page like this is to tick the top band ten times and paste the result into LinkedIn. Do not. An interviewer who reads &ldquo;AI governance specialist&rdquo; will pick one item and ask you to walk through it, and the gap between the claim and the answer is the only thing they will remember.</p>
+    <p class="say">The opposite mistake is more common and more expensive. Most of you will undersell this, because the work felt like coursework rather than like a job. It was not coursework. You built things that run, costed them, and argued for them to a named person. Almost nobody applying for the roles you want can say that.</p>
+    <div class="bands">
+      <span><b>Not really</b> &mdash; you saw it, but would not want to be asked.</span>
+      <span><b>Did it once</b> &mdash; you did it with the course around you.</span>
+      <span><b>Could do it again on my own</b> &mdash; you would take it on at work tomorrow.</span>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>Ten things</h2>
+    <div id="caps"></div>
+  </section>
+
+  <section class="blk" id="outblk" style="display:none">
+    <h2>What you can honestly say</h2>
+    <div id="out"></div>
+  </section>
+
+  <section class="summary" id="saveblock">
+    <h2>Take it with you</h2>
+    <p class="lede">Download this, then edit it. Every line is written to be defensible rather than impressive, which is a better starting point than the reverse.</p>
+    <div class="tally">
+      <div><div class="k">Marked</div><div class="v" id="tDone">0<span style="font-size:15px;color:var(--ink-3)">/10</span></div></div>
+      <div><div class="k">On my own</div><div class="v" id="tStrong">0</div></div>
+      <div><div class="k">Did once</div><div class="v" id="tOnce">0</div></div>
+      <div><div class="k">R&eacute;sum&eacute; lines</div><div class="v" id="tLines">0</div></div>
+    </div>
+    <div class="idbox2">
+      <div><label for="who" style="display:block;font-size:14.5px;font-weight:600;margin-bottom:4px">Your name</label>
+        <input type="text" id="who" placeholder="Last, First" autocomplete="name"></div>
+      <div><label for="sect" style="display:block;font-size:14.5px;font-weight:600;margin-bottom:4px">Section</label>
+        <select id="sect"><option value="">Choose&hellip;</option><option value="001">001 &mdash; in class</option><option value="OL1">OL1 &mdash; online</option></select></div>
+    </div>
+    <div class="reflect">
+      <label for="r0">Which one surprised you?</label>
+      <p class="q">Not the one you are best at &mdash; the one you did not expect to be able to do in August. Worth writing down while you still remember August.</p>
+      <textarea id="r0" placeholder="I did not expect to be able to&hellip;"></textarea>
+    </div>
+    <p class="privacy">Nothing on this page is sent anywhere. Your work stays in your browser until you download it, and nobody sees how you marked yourself &mdash; including me.</p>
+    <div class="acts">
+      <button class="go" id="dlBtn">Download my inventory</button>
+      <button class="ghost" id="cpBtn">Copy instead</button>
+    </div>
+    <p id="dlMsg"></p>
+  </section>
+
+  <section class="closing">
+    <h2>Before you go</h2>
+    <p>Everything is due <strong>Thursday, December 3</strong>. There is no final exam in this course &mdash; the final project is the final assessment, which means the thing you are submitting is the thing you will be able to show somebody.</p>
+    <div class="due">
+      <div><span class="k">Due Thu, Dec 3</span><span class="v">The demo video</span><span class="s">4&ndash;6 min screen recording, submitted as a YuJa link. You may record the demo and the presentation as one video.</span></div>
+      <div><span class="k">Due Thu, Dec 3</span><span class="v">The report</span><span class="s">One Word or PDF file.</span></div>
+      <div><span class="k">Due Thu, Dec 3</span><span class="v">The slides</span><span class="s">PowerPoint or PDF.</span></div>
+      <div><span class="k">Due Thu, Dec 3</span><span class="v">The recorded presentation</span><span class="s">Roughly 8 min, slides visible, your voice over them.</span></div>
+    </div>
+    <p style="margin-top:18px">Course critiques are open and they are genuinely read. Ten minutes, and they shape what the next group gets.</p>
+    <div class="carry2">
+      <div class="tg">The one thing to carry out of the whole course</div>
+      <p>Automation is not a technology problem. The hard parts are deciding what is worth automating, costing it honestly, and naming who answers for it when it is wrong &mdash; and you can now do all three.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>INAI 5100 &middot; AI in Business Operations &middot; Dr. Lucy Zhang</span>
+    <span class="mono">What You Can Now Do</span>
+  </footer>
+</div>
+
+<script>
+/* ---------- what sixteen weeks actually left you able to do ---------- */
+var LEVELS = [
+ {k:0, t:"Not really",                 d:"You saw it, but you would not want to be asked."},
+ {k:1, t:"Did it once",                d:"You have done it, with the course scaffolding around you."},
+ {k:2, t:"Could do it again on my own", d:"You would take it on at work tomorrow, unsupervised."}
+];
+
+var CAPS = [
+{
+ id:"read", week:"Weeks 4–5", t:"Read a process and say what should be automated",
+ d:"Map a process as it actually runs, then decide for each step whether to delete it, simplify it, automate it, or leave it alone.",
+ claim:"Map an existing business process end to end and identify which steps are worth automating, which should be simplified first, and which should be left alone.",
+ soft:"Have mapped a business process end to end and worked through which steps were worth automating.",
+ over:"“Process optimisation expert”",
+ overwhy:"You have done it once, for one process. That is worth saying plainly; “expert” invites a question you cannot yet answer."
+},
+{
+ id:"build", week:"Weeks 4–6", t:"Build a multi-step automation without writing code",
+ d:"A trigger, several actions, conditional routing, and an AI step that does real work rather than decorating the flow.",
+ claim:"Build multi-step, AI-enabled automations in a no-code platform, including conditional routing and branch logic.",
+ soft:"Have built multi-step automations in a no-code platform, including conditional routing.",
+ over:"“Automation engineer” or “developer”",
+ overwhy:"Those titles mean writing and maintaining code. What you did is real and it has its own name: you build automations. Say that."
+},
+{
+ id:"fail", week:"Week 7", t:"Diagnose one that has gone wrong",
+ d:"Including the failure that matters most — the one that reports success while the work quietly does not happen.",
+ claim:"Diagnose automation failures from logs and inputs, including silent failures that report success.",
+ soft:"Can work through why an automation produced the wrong result, including cases where it reported success.",
+ over:"“Expert in enterprise systems troubleshooting”",
+ overwhy:"You diagnosed five built cases. The skill is real; the word “enterprise” is doing work it has not earned."
+},
+{
+ id:"own", week:"Week 8", t:"Own one after launch, and bring people with you",
+ d:"Take over something somebody else built, work out what is missing before you accept it, and plan how a team actually adopts it.",
+ claim:"Take ownership of an existing automation — establishing what documentation, access and accountability is missing before accepting it — and plan internal adoption.",
+ soft:"Have worked through what needs to be in place before taking over an automation somebody else built.",
+ over:"“Change management lead”",
+ overwhy:"You wrote the plan. Leading the change is the next job, and it is a reasonable thing to say you want."
+},
+{
+ id:"data", week:"Week 9", t:"Work safely with stored data",
+ d:"A search returns zero rows, one row, or many. Most scenarios are written as though only the middle case happens.",
+ claim:"Design update-or-create logic against a data store, handling the no-match and multiple-match cases rather than assuming a single match.",
+ soft:"Have built update-or-create logic against a data store and handled the no-match and multiple-match cases.",
+ over:"“Database administrator” or “data engineer”",
+ overwhy:"You worked with a data store carefully. Those two titles describe entirely different jobs and an interviewer will know within a minute."
+},
+{
+ id:"case", week:"Weeks 10–11", t:"Cost it, and make the business case",
+ d:"What the process costs today, what the saving actually converts into, and what has to be true for it to happen.",
+ claim:"Build a costed business case for an automation: baseline the current process, quantify the saving, and name whether it converts to headcount, redeployment, capacity or quality.",
+ soft:"Have costed a business process and written the case for automating it, including what the saving would have to turn into.",
+ over:"“Financial analyst”",
+ overwhy:"You did the arithmetic for one process and were careful about it. That is a strength to describe, not a job title to borrow."
+},
+{
+ id:"answer", week:"Week 12", t:"Say who answers for an automated decision",
+ d:"Tier it by consequence, name the accountable person, and know which controls that tier actually calls for.",
+ claim:"Assess an automated decision for risk: tier it by consequence, identify the accountable role, and specify the controls that tier requires.",
+ soft:"Have assessed an automated process for risk and worked out where accountability for its decisions sits.",
+ over:"“AI governance specialist”",
+ overwhy:"This is the rarest thing on the list and the one most worth saying plainly. Describe what you did and it will stand out further than the title would."
+},
+{
+ id:"fluency", week:"Week 13", t:"Work with AI deliberately rather than by instinct",
+ d:"Delegation, description, discernment and diligence — deciding what to hand over, how to brief it, how to judge what comes back, and how to handle the data.",
+ claim:"AI fluency across delegation, description, discernment and diligence, with an external completion badge.",
+ soft:"Completed an external AI fluency course covering delegation, description, discernment and diligence.",
+ over:"“Prompt engineer”",
+ overwhy:"That term is already losing its meaning. “AI fluency” with four named competencies behind it says more and dates better."
+},
+{
+ id:"volume", week:"Week 14", t:"Make it survive volume",
+ d:"Partial failure, the record that stops the run, and whether the thing can be safely run again at eight in the morning.",
+ claim:"Design batch processes that handle partial failure deliberately — stop, skip or quarantine — and that can be safely re-run after an interrupted run.",
+ soft:"Have built an automation that processes many records in one run and decided in advance what happens when one of them fails.",
+ over:"“Scaled systems to enterprise volume”",
+ overwhy:"You ran twenty records and reasoned about five hundred. The reasoning is the valuable part; say what you reasoned about."
+},
+{
+ id:"room", week:"Week 14", t:"Make the case in eight minutes",
+ d:"One decision maker, eight minutes, and three questions they need answered before they can say yes.",
+ claim:"Present a technical proposal to a non-technical decision maker in under ten minutes, structured around what they need in order to decide.",
+ soft:"Have prepared and delivered a short proposal presentation aimed at a non-technical decision maker.",
+ over:"“Executive communication expert”",
+ overwhy:"Everybody writes that and nobody believes it. Naming the structure you used is far more convincing."
+}
+];
+
+/* ---------- the write-up ---------- */
+function picked(state){
+  return CAPS.map(function(c){ return {c:c, lv: state[c.id] == null ? -1 : state[c.id]}; });
+}
+function tally(state){
+  var p = picked(state);
+  return {
+    strong: p.filter(function(x){ return x.lv === 2; }),
+    once:   p.filter(function(x){ return x.lv === 1; }),
+    not:    p.filter(function(x){ return x.lv === 0; }),
+    unset:  p.filter(function(x){ return x.lv < 0; })
+  };
+}
+function bullets(state){
+  var t = tally(state);
+  return t.strong.map(function(x){ return x.c.claim; })
+   .concat(t.once.map(function(x){ return x.c.soft; }));
+}
+function linkedin(state, name){
+  var t = tally(state);
+  if(!t.strong.length && !t.once.length) return "";
+  var leads = t.strong.slice(0, 3).map(function(x){ return x.c.t.toLowerCase(); });
+  if(!leads.length) leads = t.once.slice(0, 2).map(function(x){ return x.c.t.toLowerCase(); });
+  var n = t.strong.length + t.once.length;
+  return "Over a graduate course in AI and business operations I worked through "
+    + n + " of the " + CAPS.length + " capabilities it covers, from reading a process to "
+    + "presenting the case for changing it. The parts I would take on tomorrow: "
+    + joinList(leads) + ". I build automations rather than write code, and the half of "
+    + "the work I care most about is the unglamorous half — deciding what is worth automating "
+    + "at all, costing it honestly, and naming who answers for it when it is wrong.";
+}
+function joinList(a){
+  if(!a.length) return "";
+  if(a.length === 1) return a[0];
+  return a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+}
+
+/* ---------- the honesty check ---------- */
+function check(state){
+  var t = tally(state);
+  if(t.unset.length === CAPS.length) return null;
+  if(t.strong.length === CAPS.length)
+    return {k:"warn", t:"Ten out of ten, unsupervised.",
+      p:"That may be true, and if it is, say it. But it is a claim an interviewer will test by picking one at random and asking you to walk through it. Before you publish this, pick the one you are least sure of and decide honestly whether it belongs in the top band."};
+  if(t.strong.length === 0 && t.once.length === 0)
+    return {k:"no", t:"Nothing here yet.",
+      p:"If that is genuinely where you are, the useful move is not a résumé line — it is picking one of these and doing it again on your own time, on something small, until it moves up a band."};
+  if(t.strong.length === 0)
+    return {k:"ok", t:"Everything at “did it once.”",
+      p:"That is an honest and common place to be after one semester, and the softened wording below is written for exactly it. “Have built” is a claim you can defend; “can build” is one you would have to."};
+  if(t.not.length >= 4)
+    return {k:"ok", t:"You have been hard on yourself.",
+      p:"Four or more marked “not really.” Worth a second pass — the bar for “did it once” is that you did it with the course around you, which is true of anything you submitted."};
+  return {k:"ok", t:"This reads as credible.",
+      p:"A mix of bands is what an honest inventory looks like after sixteen weeks, and it is more persuasive than a uniform one. Every line below is something you could be asked to walk through."};
+}
+
+if (typeof module !== "undefined")
+  module.exports = {CAPS, LEVELS, tally, bullets, linkedin, check, picked};
+
+var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+var state = {};
+var restoring = false;
+var IDS = ["who","sect","r0"];
+
+document.getElementById("caps").innerHTML = CAPS.map(function(c){
+  return '<article class="cap" id="c-' + c.id + '">'
+    + '<div class="cap-top"><h3>' + esc(c.t) + '</h3><span class="wk">' + esc(c.week) + "</span></div>"
+    + '<p class="d">' + esc(c.d) + "</p>"
+    + '<div class="lvls" role="group" aria-label="' + esc(c.t) + '">'
+    + LEVELS.map(function(l){
+        return '<button type="button" class="b' + l.k + '" data-c="' + c.id + '" data-l="' + l.k
+          + '" aria-pressed="false" title="' + esc(l.d) + '">' + esc(l.t) + "</button>";
+      }).join("")
+    + "</div><div id=\"s-" + c.id + "\"></div></article>";
+}).join("");
+
+document.getElementById("caps").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("button[data-c]") : null;
+  if(!b) return;
+  state[b.getAttribute("data-c")] = parseInt(b.getAttribute("data-l"), 10);
+  update(); persist();
+});
+IDS.forEach(function(id){
+  var el = document.getElementById(id);
+  el.addEventListener("input", persist);
+  el.addEventListener("change", persist);
+});
+
+function update(){
+  CAPS.forEach(function(c){
+    var lv = state[c.id];
+    var card = document.getElementById("c-" + c.id);
+    card.className = "cap" + (lv == null ? "" : " l" + lv);
+    var btns = card.querySelectorAll("button[data-c]");
+    for(var i = 0; i < btns.length; i++)
+      btns[i].setAttribute("aria-pressed",
+        lv != null && parseInt(btns[i].getAttribute("data-l"), 10) === lv ? "true" : "false");
+    var slot = document.getElementById("s-" + c.id);
+    if(lv === 2)
+      slot.innerHTML = '<div class="said"><span class="tg">What you can say</span><p>'
+        + esc(c.claim) + "</p></div>"
+        + '<div class="nope"><span class="tg">What not to write</span><p><b>' + esc(c.over)
+        + "</b> — " + esc(c.overwhy) + "</p></div>";
+    else if(lv === 1)
+      slot.innerHTML = '<div class="said soft"><span class="tg">What you can say, softened</span><p>'
+        + esc(c.soft) + '</p></div>';
+    else if(lv === 0)
+      slot.innerHTML = '<div class="nope"><span class="tg">Leave it off for now</span><p>'
+        + "Nothing goes on the résumé for this one. If you want it there, the route is to do it once "
+        + "more on your own, on something small.</p></div>";
+    else slot.innerHTML = "";
+  });
+
+  var t = tally(state), lines = bullets(state);
+  document.getElementById("tDone").innerHTML = (CAPS.length - t.unset.length)
+    + '<span style="font-size:15px;color:var(--ink-3)">/' + CAPS.length + "</span>";
+  document.getElementById("tStrong").textContent = String(t.strong.length);
+  document.getElementById("tOnce").textContent = String(t.once.length);
+  document.getElementById("tLines").textContent = String(lines.length);
+
+  var blk = document.getElementById("outblk");
+  var ck = check(state);
+  if(!ck){ blk.style.display = "none"; return; }
+  blk.style.display = "";
+  var li = lines.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("");
+  var about = linkedin(state, document.getElementById("who").value.trim());
+  var off = t.not.map(function(x){ return esc(x.c.t); }).join("; ");
+  document.getElementById("out").innerHTML =
+      '<div class="chk ' + ck.k + '"><p class="ct">' + esc(ck.t) + "</p><p>" + esc(ck.p) + "</p></div>"
+    + '<div class="outbox"><h4>Résumé lines</h4>'
+    + (li ? "<ul>" + li + "</ul>" : '<p class="none">Nothing yet.</p>') + "</div>"
+    + '<div class="outbox"><h4>A LinkedIn paragraph, to edit</h4>'
+    + (about ? "<p>" + esc(about) + "</p>" : '<p class="none">Nothing yet.</p>') + "</div>"
+    + (off ? '<div class="outbox"><h4>Not yet, and that is fine</h4><p>' + off
+             + ". Each of these is one afternoon of doing it again from being a line you could defend.</p></div>" : "");
+}
+
+/* ---------- export ---------- */
+function asText(){
+  var t = tally(state), lines = bullets(state);
+  var name = document.getElementById("who").value.trim() || "(no name)";
+  var sect = document.getElementById("sect").value || "(no section)";
+  var bar = new Array(63).join("=");
+  var o = "INAI 5100 - WHAT I CAN NOW DO\n" + name + "  |  Section " + sect + "\n\n" + bar + "\n";
+  o += "\nRESUME LINES\n\n";
+  if(lines.length) lines.forEach(function(x){ o += "  • " + x + "\n"; });
+  else o += "  (none yet)\n";
+  var about = linkedin(state, name);
+  if(about) o += "\n" + bar + "\nA LINKEDIN PARAGRAPH, TO EDIT\n\n" + about + "\n";
+  o += "\n" + bar + "\nTHE FULL INVENTORY\n\n";
+  CAPS.forEach(function(c){
+    var lv = state[c.id];
+    var lab = lv == null ? "not marked" : LEVELS[lv].t.toLowerCase();
+    o += "  [" + (lv === 2 ? "x" : lv === 1 ? "~" : " ") + "] " + c.t + "  (" + lab + ", " + c.week + ")\n";
+  });
+  if(t.not.length){
+    o += "\nNOT YET - one afternoon each from being defensible:\n";
+    t.not.forEach(function(x){ o += "  - " + x.c.t + "\n"; });
+  }
+  o += "\n" + bar + "\nWHAT NOT TO WRITE\n\n";
+  t.strong.forEach(function(x){ o += "  " + x.c.over + "  — " + x.c.overwhy + "\n\n"; });
+  if(!t.strong.length) o += "  (nothing in the top band yet)\n";
+  o += bar + "\nTHE ONE THAT SURPRISED ME\n  "
+     + (document.getElementById("r0").value.trim() || "(not answered)") + "\n";
+  return o;
+}
+function ghDownload(filename, text){
+  try{
+    var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    return true;
+  }catch(e){ return false; }
+}
+document.getElementById("dlBtn").addEventListener("click", function(){
+  var msg = document.getElementById("dlMsg"); msg.className = ""; msg.textContent = "";
+  var name = document.getElementById("who").value.trim();
+  if(!name){ msg.className = "bad"; msg.textContent = "Add your name first."; document.getElementById("who").focus(); return; }
+  var safe = name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "inventory";
+  if(ghDownload("what-i-can-do-" + safe + ".txt", asText())){
+    msg.className = "good";
+    msg.textContent = "Downloaded. Edit it before it goes anywhere — these are starting points, not finished copy.";
+  } else {
+    msg.className = "bad";
+    msg.textContent = "Your browser blocked the download. Use “Copy instead”.";
+  }
+});
+document.getElementById("cpBtn").addEventListener("click", function(){
+  var msg = document.getElementById("dlMsg"); msg.className = ""; msg.textContent = "";
+  var text = asText();
+  var done = function(okq){
+    msg.className = okq ? "good" : "bad";
+    msg.textContent = okq ? "Copied." : "Couldn't copy automatically. Select the text above and copy it by hand.";
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+  else {
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      var okq = document.execCommand("copy"); document.body.removeChild(ta); done(okq);
+    }catch(e){ done(false); }
+  }
+});
+
+/* ---------- remember ---------- */
+var BK = "inai5100-cando";
+function persist(){
+  if(restoring) return;
+  try{
+    var d = {state: state};
+    IDS.forEach(function(id){ d[id] = document.getElementById(id).value; });
+    localStorage.setItem(BK, JSON.stringify(d));
+  }catch(e){}
+}
+(function restore(){
+  var d;
+  try{ d = JSON.parse(localStorage.getItem(BK) || ""); }catch(e){ d = null; }
+  if(!d) return;
+  restoring = true;
+  IDS.forEach(function(id){ if(typeof d[id] === "string") document.getElementById(id).value = d[id]; });
+  if(d.state && typeof d.state === "object"){
+    CAPS.forEach(function(c){
+      var v = d.state[c.id];
+      if(v === 0 || v === 1 || v === 2) state[c.id] = v;
+    });
+  }
+  restoring = false;
+})();
+update();
+
+</script>
+</body>
+</html>
